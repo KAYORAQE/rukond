@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk=self.webpackChunk||[]).push([[416],{3416(e,n,t){t.d(n,{default:()=>i});var u=t(9726),c=t(8646);const i={__name:"Edit",setup:function(e){return(0,u.onMounted)(function(){c.Inertia.visit(route("admin.broadcast.index"))}),function(e,n){return(0,u.openBlock)(),(0,u.createElementBlock)("div")}}}}}]);

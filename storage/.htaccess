@@ -1,0 +1,8 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ - [F]
+</IfModule>
+
+# Completely deny access to this directory
+Order allow,deny
+Deny from all

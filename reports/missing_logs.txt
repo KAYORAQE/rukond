@@ -1,0 +1,10 @@
+D:\OSPanel\domains\shop\tools/..\app\Http\Controllers\Admin\MainApiController.php
+D:\OSPanel\domains\shop\tools/..\app\Http\Controllers\API\OrderController.php
+D:\OSPanel\domains\shop\tools/..\app\Http\Controllers\API\WishlistController.php
+D:\OSPanel\domains\shop\tools/..\app\Http\Controllers\Main\WishlistController.php
+D:\OSPanel\domains\shop\tools/..\app\Http\Filters\ProductFilter.php
+D:\OSPanel\domains\shop\tools/..\app\Http\Middleware\AdminMiddleware.php
+D:\OSPanel\domains\shop\tools/..\app\Models\Product.php
+D:\OSPanel\domains\shop\tools/..\app\Providers\AppServiceProvider.php
+D:\OSPanel\domains\shop\tools/..\database\migrations\2026_03_29_000000_alter_products_title_length.php
+D:\OSPanel\domains\shop\tools/..\routes\web.php

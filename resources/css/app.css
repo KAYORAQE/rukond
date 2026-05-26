@@ -1,0 +1,17 @@
+/* Глобальный отступ сверху для всех кнопок */
+button,
+input[type="button"],
+input[type="submit"],
+.btn {
+	margin-top: 10px;
+}
+
+/* Если нужно больше пространства для мобильных, можно переопределить через media queries */
+@media (max-width: 576px) {
+	button,
+	input[type="button"],
+	input[type="submit"],
+	.btn {
+		margin-top: 8px;
+	}
+}

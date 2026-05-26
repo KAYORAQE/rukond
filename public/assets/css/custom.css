@@ -1,0 +1,6137 @@
+.header-search--ml {
+  margin-left: 16px;
+}
+
+/* Убрать правый отступ у блока переключения просмотра (grid/list) */
+.product-view-style {
+  margin-right: 0 !important;
+}
+
+/* Theme variables: переиспользуемые цвета, облегчает рефакторинг */
+:root {
+  --thm-base: #f7c6b0;
+  --thm-accent: #f69c63;
+  --thm-success: #2ecc71;
+  --thm-danger: #e74c3c;
+  --thm-orange: #f08a5d;
+  --thm-highlight: #ff9f78;
+  --thm-hover: #f5b598;
+  --thm-black: #111;
+  --thm-white: #fff;
+  --thm-gray: #666;
+  --thm-grad-start: #ffb347;
+  --thm-grad-end: #ff8c42;
+  /* Spacing system for admin UI: единый ритм отступов */
+  --sp-xxs: 4px;
+  --sp-xs: 8px;
+  --sp-sm: 12px;
+  --sp-md: 16px;
+  --sp-lg: 24px;
+  --sp-xl: 32px;
+  --ui-radius: 8px;
+}
+
+.broadcast-show__img {
+  max-width: 300px;
+}
+
+/* Inline-style conversions */
+.login-inline-1 { background-image: url("/assets/images/inner-pages/login-bag.png"); }
+.login-inline-2 { display: block; }
+.login-inline-3 { cursor: pointer; }
+.login-inline-4 { display: block; }
+.login-inline-5 { cursor: pointer; }
+.login-inline-6 { display: block; }
+.login-inline-7 { margin-top: 12px; }
+.login-inline-8 { margin-top: 12px; }
+.login-inline-9 { display: block; }
+.login-inline-10 { margin-top: 12px; }
+.login-inline-11 { margin-top: 8px; }
+.login-inline-12 { display: block; margin-top: 8px; }
+.login-inline-13 { margin-top: 12px; }
+
+/* Inline-style conversions */
+.register-inline-1 { background-image: url("/assets/images/inner-pages/login-bag.png"); }
+.register-inline-2 { display: block; }
+.register-inline-3 { display: block; }
+.register-inline-4 { display: block; }
+.register-inline-5 { display: block; }
+.register-inline-6 { display: block; }
+.register-inline-7 { cursor: pointer; }
+.register-inline-8 { display: block; }
+.register-inline-9 { cursor: pointer; }
+
+
+/* Sidebar layout: keep outer container block so AdminLTE can
+   control positioning (margin/transform). Use inner .sidebar
+   as the vertical flex column so footer sticks to bottom. */
+.main-sidebar {
+  display: block;
+}
+
+.main-sidebar .sidebar {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 57px);
+  overflow: auto;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 12px 0;
+}
+
+.sidebar-footer .nav-item .nav-link.btn {
+  background: transparent;
+  border: none;
+  padding: 8px 12px;
+  color: #f87171; /* red-400 */
+}
+
+/* Уменьшить логотип /assets/images/logo/logo.png в 2 раза */
+img[src="/assets/images/logo/logo.png"] {
+  width: 70% !important;
+  height: auto !important;
+  display: inline-block;
+}
+
+/* Убрать нижний отступ у изображения успешного уведомления */
+img[src="/assets/images/shop/add.png"] {
+  margin-bottom: 0 !important;
+}
+
+/* Убрать нижний отступ у изображения ошибки */
+img[src="/assets/images/error/ban.png"] {
+  margin-bottom: 0 !important;
+}
+
+/* Центрировать логотип внутри контейнера .logo */
+.logo {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo img[src="/assets/images/logo/logo.png"] {
+  display: block !important;
+  margin: 0 auto !important;
+}
+
+/* Basic styles for scrollToTop button to ensure visibility */
+.scrollToTop {
+  position: fixed;
+  right: 20px;
+  bottom: 40px;
+  display: inline-block;
+  z-index: 99999;
+  width: 44px;
+  height: 44px;
+  background: var(--thm-base);
+  color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  line-height: 44px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+  cursor: pointer;
+}
+.scrollToTop i { font-size: 18px; display: inline-block; vertical-align: middle; }
+.scrollToTop:hover { background: var(--thm-hover); }
+
+/* On mobile, when .scrollToTop is active, raise it 80px above its default position */
+@media (max-width: 992px) {
+  .scrollToTop.active {
+    bottom: 80px !important;
+    transform: translateY(0%) !important;
+  }
+}
+
+/* Also ensure override for larger mobile breakpoint used in style.css */
+
+/* Увеличить размер кнопок пагинации на мобильных устройствах */
+@media (max-width: 767px) {
+  .pagination li a {
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 14px !important;
+  }
+}
+@media (max-width: 1199px) {
+  .scrollToTop.active {
+    bottom: 80px !important;
+    transform: translateY(0%) !important;
+  }
+}
+
+/* Header search styles: placed to the right of Products and fills available space */
+  /* Убираем ширину 100% назначенную в другом css для .logo внутри мобильного меню */
+
+/* Мобильные: корректный display и gap только для иконок .footer-brand */
+@media (max-width: 991px) {
+  .footer-brand.d-block.d-lg-none {
+    display: inline-flex !important;
+    gap: 10px !important;
+    align-items: center !important;
+  }
+}
+
+/* Мобильный верхний отступ для footer-brand */
+@media (max-width: 991px) {
+  .footer-brand.d-block.d-lg-none {
+    margin-top: 30px !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .footer-default__main-footer.position-relative {
+    padding-bottom: 30px !important;
+  }
+}
+
+/* Мобильная правка: убрать верхний отступ у колонки "Навигация" (только для этого набора классов) */
+@media (max-width: 991px) {
+  .footer-default__main-footer .col-xl-2.col-lg-6.col-md-6.col-sm-12.mt-30.wow.fadeInUp.animated {
+    margin-top: 0 !important;
+  }
+}
+  .header-style-3 .mobile-menu .menu-info .logo {
+    width: auto !important;
+    max-width: none !important;
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+.mega-menu-default nav { margin-right: 20px; display: flex; align-items: center; gap: 20px; flex: 1 1 auto; }
+.page-dropdown-menu { flex: 0 0 auto; }
+.header-search { flex: 1 1 auto; min-width: 0; }
+.header-search__box { display: flex; width: 100%; border: 1px solid #000; border-radius: 0; overflow: hidden; }
+.header-search__input { flex: 1; border: none; padding: 10px 12px; font-size: 14px; height: 44px; }
+
+/* Override registration form select container width */
+.login-page .short-by {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.login-page .short-by .select-box,
+.login-page .short-by .nice-select,
+.login-page .short-by .nice-select .list {
+  width: 100% !important;
+}
+.login-page .short-by .nice-select {
+  box-sizing: border-box;
+}
+.login-page .short-by .nice-select .list {
+  z-index: 99999 !important;
+}
+
+.header-search__input:focus { outline: none; }
+
+.header-search__btn {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+  flex: 0 0 44px;
+  aspect-ratio: 1 / 1;
+}
+.header-search__btn i { font-size: 16px; }
+
+/* Make universal notification primary button green on hover */
+.universal-notification__btn.btn--primary:hover,
+.universal-notification__btn.btn--primary:hover::before {
+  background: var(--thm-success) !important;
+  border-color: var(--thm-success) !important;
+}
+
+/* Ensure thumbnail links show image fully without white border */
+.thumb {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  overflow: hidden !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  /* enforce square thumbnails with fixed size and consistent scaling */
+  width: 100px !important;
+  height: 100px !important;
+  flex: 0 0 100px !important;
+  aspect-ratio: 1 / 1 !important;
+  margin-right: 12px !important;
+  border-radius: 12px !important;
+}
+
+/* Сделать слайдер noUi растянутым по ширине с отступами 20px слева/справа */
+.slider.noUi-target.noUi-ltr.noUi-horizontal.noUi-txt-dir-ltr {
+  box-sizing: border-box;
+  width: calc(100% - 40px);
+  margin: 0 20px;
+}
+
+/* Для совместимости с более общей связкой классов */
+.slider.noUi-target {
+  box-sizing: border-box;
+  width: calc(100% - 40px);
+  margin: 0 20px;
+}
+
+/* Отступы для тегов в списке популярных тегов */
+.popular-tag li {
+  margin: 0 10px 10px 10px !important;
+}
+
+@media (max-width: 991px) {
+  .sidebar-holder {
+    padding-bottom: 50px !important;
+  }
+}
+
+.thumb img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border: 0 !important;
+  background: transparent !important;
+  border-radius: inherit !important;
+  object-position: center center !important;
+}
+
+/* Admin layout normalization: ensure pages inside .content-wrapper follow same grid
+   - each page should place a .p-4 immediately inside .content-wrapper
+   - .content-header and .content must stretch full width inside .p-4
+   - neutralize container/row margins that center content */
+.content-wrapper > .p-4 {
+  padding-left: var(--sp-md);
+  padding-right: var(--sp-md);
+}
+
+.content-wrapper > .p-4 > section.content-header {
+  margin: 0 0 12px 0;
+  padding: 0;
+}
+
+.content-wrapper > .p-4 > section.content {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  /* Visual parity with previous .card wrapper: border, bg, radius, shadow */
+  background: #fff !important;
+  border: 1px solid #e6e6e6 !important;
+  border-radius: var(--ui-radius) !important;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 4%) !important;
+  padding: 12px 16px !important; /* internal spacing replacing .card-body */
+  margin-bottom: 16px !important;
+}
+
+/* Fit gallery images inside mobile and product slider items */
+.mobile-gallery-slide,
+.single-item {
+  overflow: hidden !important;
+}
+
+.mobile-gallery-slide img,
+.single-item img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  max-width: none !important;
+}
+
+
+/* If pages still use .container-fluid inside admin area, make it non-centering */
+.content-wrapper > .p-4 .container,
+.content-wrapper > .p-4 .container-fluid {
+  max-width: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.content-wrapper > .p-4 .row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Ensure cards, tables and forms align to same grid */
+.content-wrapper > .p-4 .card {
+  margin-bottom: 16px;
+}
+.content-wrapper > .p-4 .card .card-body {
+  padding: 16px !important;
+}
+
+/* Mapping: новые внутренние классы для unified layout */
+.content .content-top,
+.content-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-sm);
+  padding: calc(var(--sp-sm)) calc(var(--sp-md));
+}
+.content .content-body,
+.content-body {
+  padding: calc(var(--sp-md));
+}
+
+/* Ensure .content used on elements (not only section.content) stretches full width */
+.content {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Enforce no padding for admin page headers and 12px bottom margin */
+.content-wrapper .content-header {
+  padding: 0 !important;
+  margin-bottom: 12px !important;
+}
+
+/* Для заголовков в админ-панели: убрать стандартные отступы у Bootstrap-строки/колонок
+   - убрать margin-bottom у `.row.mb-2` (обычно 8px)
+   - убрать padding слева/справа у `.col-sm-6` внутри header'а */
+.content-wrapper > .p-4 .content-header .row.mb-2 {
+  margin-bottom: 0 !important;
+}
+.content-wrapper > .p-4 .content-header .col-sm-6 {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Small helper: keep action buttons aligned to the right inside header */
+.content-wrapper > .p-4 .card-header .section-actions { margin-left: auto; }
+
+.products-three-single {
+  width: 100% !important;
+}
+
+@media (min-width: 992px) {
+  .products-three-single {
+    width: 100% !important;
+  }
+}
+
+/* Cart toast styles */
+.cart-toast { position: fixed; top: 18px; right: 18px; z-index: 2147483647; pointer-events: none; width: 360px; max-width: calc(100% - 40px); transition: transform 0.28s ease, opacity 0.28s ease; transform: translateY(-12px) translateX(12px); opacity: 0; }
+.cart-toast.active { transform: translateY(0) translateX(0); opacity: 1; pointer-events: auto; }
+.cart-toast__inner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "left body"
+    "btn btn";
+  gap: 12px;
+  align-items: start;
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 12%);
+  border-left: 6px solid #f08a5d;
+  position: relative;
+  padding-bottom: 14px;
+}
+  .cart-toast__inner { /* legacy duplicate kept for specificity */
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "left body"
+    "btn btn";
+  gap: 12px;
+  align-items: start;
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 12%);
+  border-left: 6px solid #f08a5d;
+  position: relative;
+  padding-bottom: 14px;
+}
+  .cart-toast__left { grid-area: left; }
+  .cart-toast__left img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; display: block; margin: 0; }
+.cart-toast__body { grid-area: body; display: flex; flex-direction: column; gap: 6px; }
+.cart-toast__title { margin: 0; font-size: 15px; font-weight: 600; color: #222; }
+.cart-toast__subtitle { margin: 0; font-size: 13px; color: #666; }
+.cart-toast__meta { margin: 0; font-size: 13px; color: #333; font-weight: 600; }
+.cart-toast__btn {
+  display: inline-block;
+  background: #f08a5d;
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  /* Full-width bottom action like universal-notification */
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+  grid-area: btn;
+}
+.cart-toast__close { position: absolute; top: 8px; right: 8px; background: transparent; border: none; font-size: 18px; line-height: 1; color: #999; cursor: pointer; }
+.cart-toast__close:hover { color: #333; }
+
+
+/* --------------------------------------------------
+   Admin UI normalization: единая система отступов,
+   выравнивание кнопок, форм и таблиц для админки
+   Все изменения — только в этом файле (custom.css)
+   -------------------------------------------------- */
+.content-header {
+  padding: var(--sp-md) var(--sp-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+.page-title,
+.content-header h1,
+.content-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Unified admin H1: единый стиль заголовков в админ-панели */
+.admin-title {
+  margin: 0;
+  font-size: 1.25rem; /* соответствует .content-header h1 */
+  font-weight: 600;
+  color: #111827; /* neutral dark */
+  line-height: 1.2;
+}
+
+/* Keep admin header label and product title on a single line */
+
+/* Mobile: уменьшить высоту логотипа в мобильном меню до 17px */
+@media (max-width: 992px) {
+  .mobile-menu .logo img,
+  .mobile-menu .logo picture img {
+    height: 50px !important;
+    width: auto !important;
+    max-height: 50px !important;
+    display: inline-block !important;
+  }
+}
+
+/* Mobile: stack logo and search vertically in header-style-3 */
+@media (max-width: 992px) {
+  .header-style-3 .mobile-menu .menu-info {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .header-style-3 .mobile-menu .menu-info .logo {
+    width: 100%;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .header-style-3 .mobile-menu .menu-info .header-search {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+}
+
+  .header-style-3 .mobile-menu .menu-info .header-search__box {
+    width: 100% !important;
+    display: flex !important;
+  }
+
+  .header-style-3 .mobile-menu .menu-info .header-search__input {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    padding: 10px 12px !important;
+    height: 44px !important;
+    box-sizing: border-box !important;
+  }
+
+  .header-style-3 .mobile-menu .menu-info .header-search__btn {
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+.content-header .admin-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.content-header .admin-title .product-title {
+  display: inline-block !important;
+  max-width: none !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  -webkit-box-orient: unset !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 768px) {
+  .content-header {
+    align-items: flex-start;
+  }
+
+  .content-header .admin-title,
+  .content-header h1,
+  .content-header h3,
+  .page-title {
+    display: block !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    max-width: 100% !important;
+  }
+
+  .content-header .admin-title {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+  }
+
+  .content-header .admin-title .product-title {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    max-width: 100% !important;
+  }
+
+  .content-header .row {
+    flex-wrap: wrap !important;
+    flex-direction: column !important;
+  }
+
+  .content-header .row > [class*="col-"] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Админка: не давать тексту внутри .order-row выходить за границы
+   и показывать многоточие при превышении числа символов.
+   Применяется только на страницах с .content.product-show (страница товара в админке). */
+.content.product-show .order-row .order-value {
+  display: inline-block;
+  max-width: min(100%, 100ch); /* ~ограничение по символам (настройте 80 по желанию) */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap; /* однострочное усечение с многоточием */
+  vertical-align: top;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Если хотите усечение по N строк — используйте класс .order-value--multiline
+   и замените в шаблоне при необходимости. Оставлено как опция. */
+.content.product-show .order-row .order-value--multiline {
+  display: -webkit-box;
+  line-clamp: 3; /* стандартное свойство для совместимости */
+  -webkit-line-clamp: 3; /* число видимых строк */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Order card exact styles (pixel-reference) */
+.order-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+
+.order-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+.order-left { display:flex; align-items:center; gap:12px; }
+.order-left, .order-left i { flex: 0 0 auto; }
+.order-left { width: 500px; }
+.order-icon.square { width:48px; height:48px; display:flex; align-items:center; justify-content:center; border-radius:8px; background:#eef6ff; color:#2563eb; }
+.order-title { margin:0; font-size:18px; font-weight:700; }
+.order-sub { color:#6b7280; margin-top:4px; }
+
+/* Ensure badges inside admin order/product cards are visible (dark bg, white text) */
+.order-card .badge {
+  background: #111827 !important;
+  color: #ffffff !important;
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  text-transform: none;
+}
+
+.order-row { display:flex; align-items:center; padding:16px 0; border-bottom:1px solid #eeeeee; }
+.order-row .order-left { display:flex; align-items:center; gap:10px; }
+.order-label { color:#6b7280; font-size:14px; white-space:nowrap; }
+.order-value { color:#111827; font-weight:500; flex:1; text-align:left; }
+.order-total { color:#000000; font-weight:600; font-size:18px; }
+
+.order-products { background:#fff7ed; border:1px solid #fcd9b6; padding:12px 16px; border-radius:10px; }
+.order-product-item { margin-bottom:8px; }
+.order-product-item:last-child { margin-bottom:0; }
+.order-product-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.order-product-item { display: block; }
+.order-product-img { max-width:220px; border-radius:8px; display:block; }
+.product-link { color:#0b66cc; text-decoration:underline; }
+
+/* Buttons inside order card */
+.order-card .btn-back { background: transparent; border:1px solid #e6e6e6; padding:8px 12px; border-radius:8px; color:#111827; }
+.order-card .btn-delete { background: transparent; border:1px solid var(--thm-danger); padding:8px 12px; border-radius:8px; color:var(--thm-danger); }
+
+/* Ensure action buttons in order header stay at top-right
+   and `btn-back` is left of `btn-delete` regardless of DOM spacing utilities */
+.order-header .actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px; /* replaces ms-2 spacing for consistent layout */
+}
+.order-header .actions .btn-back { order: 1; }
+.order-header .actions .btn-delete { order: 2; }
+
+/* Ensure both action buttons have identical shape and size.
+   We set a shared fixed height and minimum width and apply
+   the same box-model/typography so they render exactly alike.
+   `!important` is used per request to override utility classes. */
+.order-header .actions .btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  padding: 8px 12px !important;
+  height: 40px !important;
+  min-width: 140px !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+.order-header .actions .btn-back {
+  width: auto !important; /* width stays auto but min-width equalizes size */
+}
+.order-header .actions .btn-delete { width: auto !important; }
+
+
+/* Ensure legacy utility classes do not break admin headers */
+.content-header .m-0 { margin: 0 !important; }
+.content-header h1[style] { /* remove inline styles precedence */
+  all: initial; /* reset inline styles */
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.2;
+}
+.actions-block,
+.card-actions {
+  display: flex;
+  gap: var(--sp-sm);
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-md);
+}
+.card {
+  margin-bottom: var(--sp-md);
+  border-radius: var(--ui-radius);
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-sm);
+  padding: calc(var(--sp-sm)) calc(var(--sp-md));
+}
+.card-body {
+  padding: calc(var(--sp-md));
+}
+.form-group,
+.form-row,
+.form-grid {
+  margin-bottom: var(--sp-md);
+}
+.form-control,
+.base-ui-input-row__input__-AGe,
+input[type="text"],
+input[type="email"],
+textarea,
+select {
+  padding: 10px 12px;
+  border-radius: 6px;
+  min-height: 40px;
+  box-sizing: border-box;
+}
+.btn,
+.btn--primary,
+.btn--primary.style2,
+.btn-home {
+  padding: 8px 14px;
+  min-height: 38px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.card-header .btn + .btn,
+.actions-block .btn + .btn {
+  margin-left: 0;
+}
+.actions-left { justify-content: flex-start; }
+.actions-right { justify-content: flex-end; }
+.table, table.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--sp-md);
+}
+.table th, .table td {
+  padding: 10px 12px;
+  vertical-align: middle;
+}
+.table thead th { font-weight: 600; }
+
+/* Make the entire thead row gray in all tables (including action/header above Delete button) */
+table thead tr,
+.table thead tr {
+  background-color: #f3f4f6; /* light gray */
+}
+table thead tr th,
+.table thead tr th,
+table thead tr td,
+.table thead tr td {
+  color: #374151; /* dark gray text */
+  border-bottom: 1px solid #e6e9ef;
+}
+/* ensure buttons or controls inside thead keep readable contrast */
+table thead tr th .btn,
+table thead tr th .btn-group,
+.table thead tr th .btn,
+.table thead tr th .btn-group {
+  color: #374151;
+}
+.align-center { display: flex; align-items: center; gap: var(--sp-xs); }
+.form-label, label { margin-bottom: 6px; display: block; font-weight: 600; font-size: 13px; color: #374151; }
+
+/* Admin form styling for product create/edit */
+.content .form-group { margin-bottom: 16px; }
+.form-control { background:#fff; border:1px solid #e6e6e6; padding:10px 12px; border-radius:8px; box-shadow:none; }
+.form-control:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.06); }
+
+/* File inputs: keep existing look but make labels consistent */
+.custom-file { display:flex; gap:8px; align-items:center; }
+.custom-file .custom-file-label { background:#f7f7f8; border:1px dashed #e2e8f0; padding:8px 10px; border-radius:6px; }
+
+/* Uploaded photos gallery */
+.uploaded-photos__list { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-start; }
+.uploaded-photo { width:120px; border-radius:8px; overflow:hidden; background:#fff; border:1px solid #eee; text-align:center; }
+.uploaded-photo img { width:100%; height:90px; object-fit:cover; display:block; }
+.uploaded-photo__meta { padding:6px 8px; font-size:12px; color:#6b7280; border-top:1px solid #f3f4f6; }
+
+/* Responsive tweaks */
+@media (max-width: 576px) {
+  .uploaded-photo { width: 48%; }
+}
+
+/* File input status indicators inside .input-group-text */
+.input-group-text { display: inline-flex; align-items: center; justify-content: center; }
+.status-dot { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
+.status-none { background: #ef4444; /* red */ box-shadow: 0 1px 0 rgba(0,0,0,0.06) inset; }
+.status-selected { background: #10b981; /* green */ box-shadow: 0 1px 0 rgba(0,0,0,0.06) inset; }
+.status-spinner { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #f59e0b; border-top-color: transparent; box-sizing: border-box; animation: status-spin 0.9s linear infinite; }
+@keyframes status-spin { to { transform: rotate(360deg); } }
+
+/* SVG status icons sizing */
+.status-icon svg { width: 18px; height: 18px; display: block; }
+.status-icon.status-none svg { display: block; }
+.status-icon.status-selected svg { display: block; }
+.status-icon.status-uploading svg.spin { width: 18px; height: 18px; }
+.status-icon .spin { animation: status-spin 0.9s linear infinite; transform-origin: 50% 50%; }
+
+.cart-toast__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+}
+
+/* Universal notification (success / error) */
+.universal-notification { position: fixed; top: 18px; right: 18px; left: auto; z-index: 2147483647; pointer-events: none; width: 360px; max-width: calc(100% - 40px); display: flex; flex-direction: column; gap: 12px; }
+
+/* start hidden state, will become visible when .active is present on the wrap (matches cart-toast behavior) */
+.universal-notification__wrap { pointer-events: auto; transition: transform 0.28s ease, opacity 0.28s ease; transform: translateY(-12px) translateX(12px); opacity: 0; }
+.universal-notification__wrap.active { transform: translateY(0) translateX(0); opacity: 1; pointer-events: auto; }
+.universal-notification__inner { display: flex; flex-direction: column; gap: 12px; align-items: stretch; background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 10px 30px rgb(0 0 0 / 12%); border-left: 6px solid var(--thm-success); position: relative; padding-bottom: 14px; }
+
+.universal-notification__top { display: flex; gap: 12px; align-items: flex-start; }
+.universal-notification--error .universal-notification__inner { border-left-color: var(--thm-danger); background: #fff6f6; }
+.universal-notification__left img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 20px; }
+.universal-notification__body { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.universal-notification__title { margin: 0; font-size: 15px; font-weight: 600; color: #222; }
+.universal-notification__message { margin: 0; font-size: 13px; color: #666; }
+.universal-notification__btn { display: inline-block; background: var(--thm-success); color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 6px; font-weight: 600; font-size: 13px; width: 100%; text-align: center; box-sizing: border-box; }
+.universal-notification--error .universal-notification__title { color: #c0392b; }
+.universal-notification--error .universal-notification__message { color: #8e2a2a; }
+.universal-notification--error .universal-notification__btn { background: #fff; color: var(--thm-danger); border: 1px solid var(--thm-danger); }
+
+/* Universal-notification primary button: start white, animate fill to #2ecc71 via ::before */
+.universal-notification .universal-notification__btn.btn--primary,
+.universal-notification__btn.btn--primary {
+  background: #fff !important;
+  color: var(--thm-success) !important;
+  border: 1px solid var(--thm-success) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  z-index: 1 !important;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.universal-notification .universal-notification__btn.btn--primary::before,
+.universal-notification__btn.btn--primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--thm-success) !important;
+  z-index: -1 !important;
+  transform: scale(0, 1);
+  transform-origin: right center;
+  transition: transform 0.4s ease;
+}
+
+.universal-notification .universal-notification__btn.btn--primary:hover,
+.universal-notification__btn.btn--primary:hover {
+  color: #fff !important;
+  border-color: var(--thm-success) !important;
+}
+
+.universal-notification .universal-notification__btn.btn--primary:hover::before,
+.universal-notification__btn.btn--primary:hover::before {
+  transform: scale(1, 1) !important;
+}
+
+/* Error variant: same styles but using red (#e74c3c) */
+.universal-notification--error .universal-notification__btn.btn--primary,
+.universal-notification--error .universal-notification__btn.btn--primary:focus {
+  background: #fff !important;
+  color: var(--thm-danger) !important;
+  border: 1px solid var(--thm-danger) !important;
+}
+
+.universal-notification--error .universal-notification__btn.btn--primary::before {
+  background: var(--thm-danger) !important;
+}
+
+.universal-notification--error .universal-notification__btn.btn--primary:hover,
+.universal-notification--error .universal-notification__btn.btn--primary:focus:hover {
+  color: #fff !important;
+  border-color: var(--thm-danger) !important;
+}
+
+.universal-notification--error .universal-notification__btn.btn--primary:hover::before {
+  transform: scale(1, 1) !important;
+}
+
+.universal-notification .universal-notification__btn.btn--primary:hover::after,
+.universal-notification__btn.btn--primary:hover::after {
+  /* subtle outline on hover */
+  box-shadow: none !important;
+}
+
+/* Ensure no side shadow/outlines appear for notification button */
+.universal-notification .universal-notification__btn.btn--primary,
+.universal-notification__btn.btn--primary,
+.universal-notification .universal-notification__btn.btn--primary::before,
+.universal-notification__btn.btn--primary::before,
+.universal-notification .universal-notification__btn.btn--primary:hover::before,
+.universal-notification__btn.btn--primary:hover::before {
+  box-shadow: none !important;
+}
+
+/* Позиционирование кнопки закрытия в правом верхнем углу уведомления */
+.universal-notification__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  font-size: 18px;
+  line-height: 1;
+  color: #999;
+  cursor: pointer;
+}
+.universal-notification__close:hover { color: #333; }
+
+/* Primary button: uses theme accent */
+.btn--primary {
+  background: var(--thm-accent);
+  color: var(--thm-white);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.btn--primary:hover,
+.btn--primary:focus {
+  background: var(--thm-white);
+  color: var(--thm-accent);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 8%);
+  outline: none;
+}
+
+/* Error toast modifications */
+
+/* Styles moved from resources/js/Pages/Main/Show.vue (quick-buy modal and related) */
+.show-inline-1{display:block;}
+.show-inline-2{display:block;}
+.show-inline-3{background:#fff8e6;border:1px solid #f5d6b8;padding:12px;margin-bottom:14px;border-radius:6px;font-size:13px;color:#333;}
+.show-inline-4{margin-top:8px;}
+.show-inline-5{margin-bottom:6px;}
+.show-inline-6{color:#b85c00}
+.show-inline-7{opacity:1;visibility:visible;}
+.first-img.show-inline-7 {
+  display: block !important;
+  width: 100% !important;
+  aspect-ratio: 3 / 4 !important;
+  object-fit: cover !important;
+}
+.qb-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:9999}
+.qb-modal{background:#fff;padding:20px;border-radius:8px;max-width:420px;width:100%;box-shadow:0 6px 24px rgba(0,0,0,0.2);position:relative}
+.qb-modal h3{margin-top:4px;margin-bottom:12px}
+.qb-close{position:absolute;right:10px;top:8px;border:0;background:transparent;font-size:20px;line-height:1;cursor:pointer}
+/* Strong override to ensure close button is black and properly positioned */
+.qb-modal .qb-close,
+.qb-backdrop .qb-modal .qb-close {
+  color: #000 !important;
+  background: transparent !important;
+  border: none !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  z-index: 10001 !important;
+}
+.qb-row{margin-bottom:12px}
+.qb-row label{display:block;font-weight:600;margin-bottom:6px}
+.qb-row input{width:100%;padding:8px;border:1px solid #ddd;border-radius:4px}
+.qb-error{color:#b00020;font-size:13px;margin-top:6px}
+.qb-actions{text-align:right;margin-top:8px}
+.qb-success{background:#e6ffed;border:1px solid #b7f0c7;padding:10px;border-radius:6px;margin-bottom:10px;color:#064e21}
+.qb-ok{margin-left:8px;background:#0b6b2b;color:#fff;border:0;padding:6px 10px;border-radius:4px;cursor:pointer}
+.btn--link{background:transparent;border:0;color:#0b66cc;cursor:pointer;padding:0;margin-top:8px}
+.base-ui-input-row__input__-AGe{margin-bottom:0 !important}
+
+/* Custom div-based dropdown styles (Пол) */
+.custom-dropdown { position: relative; width: 100%; }
+.custom-dropdown__control { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; transition: box-shadow 0.22s ease, transform 0.18s ease; }
+.custom-dropdown__control:focus { outline: none; box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+.custom-dropdown__value { flex: 1 1 auto; color: #222; }
+.custom-dropdown__arrow { transition: transform 0.22s ease; display: inline-block; margin-left: 8px; transform-origin: 50% 50%; }
+.custom-dropdown__arrow.open { transform: rotate(180deg); }
+
+.custom-dropdown__menu { position: absolute; left: 0; right: 0; margin-top: 8px; background: #fff; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); overflow: hidden; z-index: 1200; }
+.custom-dropdown__option { padding: 10px 12px; cursor: pointer; transition: background 0.14s ease; font-size: 14px; color: #222; }
+.custom-dropdown__option:hover { background: #f5f5f5; }
+.custom-dropdown__option.selected { font-weight: 600; background: #fbf7ef; }
+.custom-dropdown__option.highlighted { background: #f0f0f0; }
+
+/* Fade + slideY animation for menu */
+.custom-dropdown-fade-enter-active, .custom-dropdown-fade-leave-active { transition: opacity 0.22s ease, transform 0.22s ease; }
+.custom-dropdown-fade-enter-from, .custom-dropdown-fade-leave-to { opacity: 0; transform: translateY(-6px); }
+.custom-dropdown-fade-enter-to, .custom-dropdown-fade-leave-from { opacity: 1; transform: translateY(0); }
+
+/* Ensure custom control visually matches existing inputs by reusing input class where possible */
+.custom-dropdown__control.base-ui-input-row__input__-AGe {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0 !important;
+}
+
+/* Inline-style conversions moved from Profile/Index.vue */
+.index-inline-1{color: #666; margin-bottom: 24px;}
+.index-inline-2{width: auto;}
+.index-inline-3{width: auto;}
+.index-inline-4{width: auto;}
+.index-inline-5{width: auto;}
+.index-inline-6{width: auto;}
+.index-inline-7{width: auto;}
+.index-inline-8{grid-column: 1 / -1;}
+.index-inline-9{width: auto;}
+.index-inline-10{margin-top:18px;}
+.index-inline-11{color: #666; margin-bottom: 24px;}
+.index-inline-12{text-align: center; padding: 20px;}
+.index-inline-13{color: red; padding: 20px;}
+.index-inline-14{padding: 20px; color: #999;}
+.index-inline-15{color: #666; margin-bottom: 24px;}
+.index-inline-16{margin:22px 0; border-color:#eee;}
+.index-inline-17{margin:0 0 12px 0; font-size:16px;}
+.index-inline-18{grid-column: 1 / -1;}
+.index-inline-19{display:block}
+.index-inline-20{grid-column: 1 / -1;}
+.index-inline-21{display:block}
+.index-inline-22{grid-column: 1 / -1;}
+.index-inline-23{display:block}
+.index-inline-24{margin-top:18px;}
+.index-inline-25{display:flex; justify-content:flex-start; gap:12px; align-items:center;}
+.index-inline-26{margin-top:8px;}
+.index-inline-27{margin:22px 0; border-color:#eee;}
+.index-inline-28{margin:0 0 12px 0; font-size:16px;}
+.index-inline-29{color: #666; margin-bottom: 12px;}
+.index-inline-30{grid-column: 1 / -1;}
+.index-inline-31{display:block}
+.index-inline-32{grid-column: 1 / -1;}
+.index-inline-33{display:block}
+.index-inline-34{margin-top:18px;}
+.index-inline-35{display:flex; justify-content:flex-start; gap:12px; align-items:center;}
+.index-inline-36{margin-top:8px;}
+.index-inline-37{color:#777; font-size:13px; margin-top:8px;}
+
+/* Inline-style conversions moved from resources/js/Pages/Cart/Index.vue */
+.index-inline-1{display:block;}
+.index-inline-2{margin-bottom:12px;}
+.index-inline-3{margin-bottom:12px;}
+.index-inline-4{margin-bottom:12px;}
+.index-inline-5{margin-bottom:12px;}
+.base-ui-input-row__1jwn.base-ui-input-row_grey__jlm5.index-inline-5 {
+  margin-bottom: 0 !important;
+}
+.index-inline-6{color:#c0392b; margin-top:6px}
+.index-inline-7{color:#c0392b; margin-top:8px}
+.index-inline-8{margin:12px 0 0 0;}
+.index-inline-9{margin:10px 0; color:#c0392b}
+.index-inline-10{margin-bottom:12px}
+.index-inline-11{margin-top:12px; text-align:left;}
+
+/* Ensure comment textarea inside .index-inline-4 stretches to full width */
+.index-inline-4 .coupon-input.index-inline-5{width:100%; display:block; box-sizing:border-box;}
+
+/* Прижать боковое меню страницы аккаунта максимально вправо внутри .d-flex */
+.d-flex.align-items-start > .nav.my-account-page__menu,
+.d-flex.align-items-start > .my-account-page__menu {
+  margin-left: auto !important;
+  align-self: flex-start !important;
+}
+
+.cart-toast--error .cart-toast__inner { border-left-color: var(--thm-danger); background: #fff6f6; }
+.cart-toast--error .cart-toast__title { color: #c0392b; }
+.cart-toast--error .cart-toast__subtitle { color: #8e2a2a; }
+.cart-toast--error .cart-toast__btn {
+  background: #fff;
+  color: var(--thm-danger);
+  border: 1px solid var(--thm-danger);
+}
+
+/* Ensure page content is not hidden under the header */
+.page-body {
+  transition: padding-top 0.12s ease;
+}
+
+/* Fix: make paragraph with .mt-3 used for password hint have 16px bottom margin */
+p.mt-3 { margin-bottom: 16px !important; }
+
+/* Broadcast show: larger preview images (requested: 64px -> 4x = 256px) */
+.broadcast-show .order-product-img {
+  width: 256px !important;
+  height: 256px !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  border-radius: 8px !important;
+}
+
+/* Product show: larger preview images to match broadcasts (256×256) */
+.product-show .order-product-img {
+  width: 192px !important;
+  height: 192px !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  border-radius: 8px !important;
+}
+
+/* Disabled state styling for newsletter subscribe button */
+.subscrib-btn.disabled,
+.subscrib-btn[disabled] {
+  opacity: 0.6 !important;
+  pointer-events: none !important;
+  cursor: not-allowed !important;
+}
+
+/* Make newsletter checkbox smaller and better aligned inside .newsLetter-one */
+.newsLetter-one input[type="checkbox"] {
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 6px 0 0 !important;
+  vertical-align: middle !important;
+  transform: scale(0.95);
+}
+
+/* Remove top margin for small delete buttons inside admin content (admin main page) */
+.content .btn-sm.delete { margin-top: 0 !important; }
+
+.newsLetter-one label[for="newsletterAgree"] {
+  vertical-align: middle;
+  line-height: 1.2;
+  margin-bottom: 0 !important;
+}
+
+/* Layout: place email input and subscribe button side-by-side */
+.newsLetter-one__subscribe-box {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.newsLetter-one__subscribe-box input[type="email"] {
+  flex: 1 1 auto;
+  min-width: 0; /* allow input to shrink properly inside flex */
+  border-radius: 0 !important; /* убрать скругления у поля email */
+}
+
+.newsLetter-one__subscribe-box .subscrib-btn {
+  flex: 0 0 auto;
+  width: auto; /* override generic button {width:100%} so subscribe button doesn't stretch */
+}
+
+@media (max-width: 575px) {
+  .newsLetter-one__subscribe-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .newsLetter-one__subscribe-box .subscrib-btn {
+    width: 100%;
+  }
+}
+
+/* Increase top margin for the newsletter form-group to 16px (override bootstrap mt-2) */
+.newsLetter-one .form-group.d-flex.mt-2 {
+  margin-top: 16px !important;
+}
+
+/* Override older absolute-layout styles for the style-two variant so
+   input and button sit side-by-side without overlap. */
+.newsLetter-one.style-two .newsLetter-one__subscribe-box {
+  display: flex !important;
+  gap: 8px;
+  align-items: center;
+}
+
+.newsLetter-one.style-two .newsLetter-one__subscribe-box input[type="email"] {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  padding-right: 12px !important;
+  min-width: 0; /* allow flex shrinking */
+  border-radius: 0 !important; /* убрать скругления у поля email */
+}
+
+.newsLetter-one.style-two .newsLetter-one__subscribe-box .subscrib-btn {
+  position: static !important;
+  margin-left: 0 !important;
+  flex: 0 0 auto;
+  width: auto; /* ensure style-two button keeps natural width */
+}
+
+/* Ensure newsletter envelope icon is always 60x60 */
+.newsLetter-one .thumb .envelope-60 {
+  width: 60px !important;
+  height: 60px !important;
+  max-width: 60px !important;
+  max-height: 60px !important;
+  object-fit: contain !important;
+  display: inline-block !important;
+}
+
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f172a;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 20px 40px rgb(0 0 0 / 25%);
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.subtitle {
+  margin: 6px 0 24px;
+  font-size: 14px;
+  color: #6b7280;
+  text-align: center;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+
+.error {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #dc2626;
+}
+
+button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+/* ==========================
+   Admin panel visual overhaul
+   Scoped to admin layout elements (content-wrapper, main-sidebar)
+   ========================== */
+
+/* Page background and central container rhythm */
+.content-wrapper, .content {
+  background: #f6f8fb;
+}
+.content .container, .content {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+
+/* Sidebar visual refresh */
+.main-sidebar {
+  background: linear-gradient(180deg, #0b1720 0%, #0f2430 100%);
+  color: #ffffff;
+  display: block;
+}
+.main-sidebar .brand-link {
+  padding: 18px 20px;
+}
+.main-sidebar .nav-sidebar .nav-link {
+  color: rgba(255,255,255,0.92);
+  padding: 10px 16px;
+  margin: 6px 8px;
+  border-radius: 8px;
+}
+.main-sidebar .nav-sidebar .nav-link:hover {
+  background: rgba(255,255,255,0.04);
+  color: #fff;
+}
+.main-sidebar .nav-sidebar .nav-link.active {
+  background: rgba(255,255,255,0.06);
+  box-shadow: inset 3px 0 0 rgba(255,255,255,0.06);
+}
+
+/* Card visual: white panels, soft shadow, rounded */
+.card {
+  background: #ffffff;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(16,24,40,0.06);
+  overflow: hidden;
+}
+.card + .card { margin-top: 18px; }
+.card-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid #f1f5f9;
+  background: transparent;
+}
+.card-body {
+  padding: 18px 20px;
+}
+
+/* Section header layout: icon + title + hint on left, action on right */
+.card-header .section-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.section-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #fff;
+}
+.section-icon.blue { background: #e8f0ff; color: #2563eb; }
+.section-icon.green { background: #e9fbf0; color: #059669; }
+.section-icon.yellow { background: #fff7ed; color: #d97706; }
+.card-header .section-title { font-size: 18px; font-weight: 700; margin: 0; color: #0f1724; }
+.card-header .section-sub { font-size: 13px; color: #6b7280; margin-top: 4px; }
+
+.card-header .section-actions { display: flex; gap: 10px; align-items: center; }
+.btn--add {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn--add:hover { background: #1e4fb3; }
+
+/* Global: ensure primary "add" buttons stick to the right in admin UI.
+   Works when parent is flex (preferred) and degrades gracefully. */
+.btn--add {
+  margin-left: auto;
+}
+
+/* Fallback: if parent is not flex, allow explicit utility to force right float */
+.btn--add.pull-right {
+  float: right;
+}
+
+/* ===== Admin buttons: мягкое затемнение при наведении ===== */
+/* Применяется только в админской области: карточки, контент и модалки */
+.content button,
+.content .btn,
+.content a.btn,
+.card button,
+.card .btn,
+.admin-modal button,
+.admin-modal .btn,
+.admin-modal__btn,
+.main-sidebar .nav-link {
+  transition: filter 0.12s ease, transform 0.06s ease, background-color 0.12s ease;
+}
+
+.content button:hover,
+.content .btn:hover,
+.content a.btn:hover,
+.card button:hover,
+.card .btn:hover,
+.admin-modal button:hover,
+.admin-modal .btn:hover,
+.admin-modal__btn:hover,
+.main-sidebar .nav-link:hover {
+  filter: brightness(0.92);
+}
+
+/* Акцент на клавиатурном фокусе для доступности */
+.content button:focus,
+.content .btn:focus,
+.admin-modal__btn:focus {
+  outline: 2px solid rgba(37,99,235,0.18);
+  outline-offset: 2px;
+}
+
+/* Table adjustments for airy rows and right-aligned action column */
+.table th, .table td { padding: 14px 16px; }
+.table thead th { background: transparent; color: #6b7280; font-weight: 700; border-bottom: 1px solid #eef2f7; }
+
+/* Force thead cells to use the unified gray row (override earlier transparent rules) */
+.content .table thead tr,
+.content table thead tr,
+.table thead tr {
+  background-color: #f3f4f6 !important;
+}
+.content .table thead th,
+.content table thead th,
+.table thead th {
+  background-color: #f3f4f6 !important;
+  color: #374151 !important;
+  border-bottom: 1px solid #e6e9ef !important;
+}
+.content .table thead th .btn,
+.content .table thead th .btn-group,
+.table thead th .btn,
+.table thead th .btn-group {
+  color: #374151 !important;
+}
+.table tbody tr { transition: background 0.12s ease; }
+.table tbody tr:hover { background: #fbfdff; }
+.table tbody tr + tr { border-top: 1px solid #f1f5f9; }
+.table .actions-td { white-space: nowrap; width: 1%; text-align: right; }
+
+/* Small action buttons inside tables */
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-sm.edit {
+  background: #ffffff;
+  color: #374151;
+  border-color: #e6e9ef;
+}
+.btn-sm.edit:hover { background: #f5f7fb; }
+.btn-sm.delete {
+  background: #fff;
+  color: #dc2626;
+  border-color: #fdecea;
+}
+.btn-sm.delete:hover { background: #fff6f6; }
+
+/* Keep action buttons grouped and aligned */
+.table .actions-group { display: inline-flex; gap: 8px; align-items: center; }
+
+/* Global rhythm: ensure consistent vertical spacing between blocks */
+.content .card { margin-bottom: 20px; }
+.content .card + .content { margin-top: 20px; }
+
+/* Mobile responsive table: horizontal scroll */
+@media (max-width: 768px) {
+  .table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+  
+  .table table,
+  .table thead,
+  .table tbody,
+  .table th,
+  .table td,
+  .table tr {
+    display: revert;
+  }
+  
+  .table th, .table td {
+    padding: 12px 14px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  /* Order card mobile responsiveness */
+  .order-card {
+    padding: 16px;
+  }
+
+  .order-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .order-left {
+    width: auto !important;
+    flex: 0 0 auto;
+  }
+
+  .order-header .actions {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .order-header .actions .btn {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .order-row {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 0;
+  }
+
+  .order-row .order-left {
+    width: auto !important;
+    margin-bottom: 8px;
+    white-space: normal !important;
+  }
+
+  .order-value {
+    width: 100%;
+    text-align: left;
+    font-size: 14px;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    max-width: 100% !important;
+  }
+
+  .order-row .order-label,
+  .order-row .order-left {
+    max-width: 100% !important;
+  }
+
+  .order-products {
+    font-size: 13px;
+    padding: 12px;
+  }
+
+  .order-product-item {
+    word-break: break-word;
+    margin-bottom: 6px;
+  }
+
+  .order-title {
+    font-size: 16px;
+  }
+
+  .order-sub {
+    font-size: 12px;
+  }
+
+  .content-top {
+    flex-wrap: wrap;
+    align-items: stretch;
+  }
+
+  .content-top .section-left {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .content-top .section-actions {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+  }
+
+  .btn--add {
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+    white-space: nowrap;
+  }
+}
+
+/* Responsiveness tweaks */
+@media (max-width: 991px) {
+  .main-sidebar { width: 72px; min-width: 72px; }
+  .section-icon { width: 36px; height: 36px; border-radius: 8px; }
+  .card-header .section-title { font-size: 16px; }
+  .content .container { padding-left: 14px; padding-right: 14px; }
+}
+
+/* Minor polish for heading hierarchy to match reference */
+.content-header h1 { font-size: 28px; font-weight: 800; color: #0b1220; }
+.content-header p { margin: 0; color: #6b7280; font-size: 14px; }
+
+/* ==========================
+   Admin modal design system
+   Applies to all admin modals under /admin/*
+   ========================== */
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 28px;
+}
+.admin-modal {
+  width: 780px;
+  max-width: calc(100% - 56px);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(2,6,23,0.12);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.admin-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.admin-modal__header .section-left { display:flex; gap:12px; align-items:center; }
+.admin-modal__title { margin: 0; font-size: 20px; font-weight: 800; color: #0b1220; }
+.admin-modal__sub { margin: 0; font-size: 13px; color: #6b7280; }
+.admin-modal__close {
+  background: transparent;
+  border: 1px solid #eef2f7;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  color: #374151;
+}
+.admin-modal__body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.admin-modal__body .form-group { margin: 0; display:flex; flex-direction:column; gap:8px; }
+.admin-modal__body label { font-weight: 600; color: #374151; font-size:13px; text-align: left; }
+.admin-modal__body input[type="text"],
+.admin-modal__body input[type="email"],
+.admin-modal__body input[type="number"],
+.admin-modal__body textarea,
+.admin-modal__body .form-control {
+  height: 44px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e6e9ef;
+  background: #fff;
+  box-sizing: border-box;
+}
+.admin-modal__body textarea { min-height: 110px; height: auto; padding: 12px; }
+.admin-modal__file {
+  display: flex; gap: 12px; align-items: center;
+}
+.admin-modal__file input[type="file"] {
+  display: inline-block;
+}
+
+/* Ensure file upload label (e.g., "Изображение") is left-aligned and starts at top */
+.admin-modal__file label {
+  text-align: left;
+  align-self: flex-start;
+  min-width: 0;
+}
+.admin-modal__footer {
+  padding: 16px 20px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.admin-modal__btn {
+  min-width: 120px;
+  height: 44px;
+  border-radius: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.admin-modal__btn.secondary {
+  background: #f8fafc;
+  border: 1px solid #eef2f7;
+  color: #374151;
+}
+.admin-modal__btn.primary {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+}
+
+/* compact spacing for stacked modals on small screens */
+@media (max-width: 600px) {
+  .admin-modal { width: 100%; height: auto; max-height: calc(100% - 40px); overflow: auto; border-radius: 10px; }
+  .admin-modal__body { padding: 16px; }
+  .admin-modal__header { padding: 14px 16px; }
+  .admin-modal__footer { padding: 12px 16px; }
+}
+
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Forgot password (static) */
+.forgot {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.forgot-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 13px;
+  color: #9ca3af;
+  cursor: default;
+}
+.text-right { text-align: right; }
+.admin-two-col .card { display: flex; flex-direction: column; }
+.admin-two-col .card .card-body { flex: 1 1 auto; overflow: auto; }
+.p-4 { padding: 1rem; }
+.mt-4 { margin-top: 1rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.border { border: 1px solid #e5e7eb; }
+.rounded { border-radius: 0.5rem; }
+.thumb-preview { max-width: 180px; max-height: 120px; display: block; margin-top: 8px; }
+
+/* simple modal backdrop styling */
+.modal-backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 40%); display: flex; align-items: center; justify-content: center; z-index: 1050; }
+.modal-backdrop .card { box-shadow: 0 8px 24px rgb(0 0 0 / 20%); }
+
+/* Error block styling (same as register) */
+.error-message-block__7-j- {
+  border: 1px solid var(--thm-danger);
+  background: #fff1f0;
+  color: var(--thm-danger);
+  padding: 10px 12px;
+  margin: 10px 0 12px;
+  border-radius: 4px;
+}
+.error-message-block__7-j- ul { margin: 0; padding-left: 18px; }
+.error-message-block__7-j- li { color: var(--thm-danger); }
+
+/* Forgot password modal styles */
+.forgot-modal__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 45%); /* лёгкое затемнение без blur */
+  display: flex;
+  align-items: center; /* центрирование по вертикали относительно экрана */
+  justify-content: center; /* центрирование по горизонтали относительно экрана */
+  z-index: 99999; /* ensure overlay covers entire app including layout */
+}
+
+.forgot-modal__dialog {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 25%);
+  position: relative;
+}
+
+@media (max-width: 991px) {
+  .forgot-modal__dialog {
+    width: 90% !important;
+    max-width: none !important;
+  }
+}
+
+.forgot-modal__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+/* ==========================
+   Fix AdminLTE sidebar collapse/open behavior
+   - Respect AdminLTE body classes: sidebar-collapse, sidebar-open, sidebar-mini
+   - Provide transitions and mobile transform handling
+   ========================== */
+:root { --adminlte-sidebar-width: 260px; --adminlte-sidebar-mini-width: 80px; }
+
+/* Smooth transition for sidebar movement */
+.main-sidebar { transition: margin-left 0.25s ease, transform 0.25s ease, width 0.25s ease; }
+
+/* Desktop collapsed state: move sidebar out of view */
+body.sidebar-collapse .main-sidebar {
+  margin-left: calc(-1 * var(--adminlte-sidebar-width)) !important;
+}
+
+/* When sidebar is open on small screens (overlay), ensure it's visible */
+body.sidebar-open .main-sidebar {
+  margin-left: 0 !important;
+  transform: translateX(0) !important;
+  z-index: 1060 !important;
+}
+
+/* Desktop: override sidebar-mini.sidebar-collapse margin-left */
+@media (min-width: 992px) {
+  .sidebar-mini.sidebar-collapse .content-wrapper,
+  .sidebar-mini.sidebar-collapse .main-footer,
+  .sidebar-mini.sidebar-collapse .main-header {
+    margin-left: 0px !important;
+  }
+}
+
+/* Mobile default: hide sidebar off-canvas when not open */
+@media (max-width: 991px) {
+  /* Mini mode: narrow the sidebar */
+  body.sidebar-mini:not(.sidebar-collapse) .main-sidebar {
+    width: var(--adminlte-sidebar-mini-width) !important;
+    min-width: var(--adminlte-sidebar-mini-width) !important;
+  }
+  .main-sidebar { transform: translateX(-100%); }
+  body.sidebar-open .main-sidebar { transform: translateX(0); }
+  /* ensure collapsed class doesn't keep sidebar visible on mobile */
+  body.sidebar-collapse .main-sidebar { transform: translateX(-100%); margin-left: 0 !important; }
+}
+
+/* Ensure content wrapper accounts for collapsed sidebar where AdminLTE relies on body classes */
+.content-wrapper { transition: margin-left 0.25s ease; }
+body:not(.sidebar-collapse):not(.sidebar-mini) .content-wrapper { margin-left: var(--adminlte-sidebar-width); }
+body.sidebar-mini .content-wrapper { margin-left: var(--adminlte-sidebar-mini-width); }
+body.sidebar-collapse .content-wrapper { margin-left: 0; }
+
+@media (max-width: 991px) {
+  .main-sidebar {
+    width: var(--adminlte-sidebar-width) !important;
+    min-width: var(--adminlte-sidebar-width) !important;
+  }
+
+  body.sidebar-open .main-sidebar,
+  body.sidebar-mini.sidebar-open .main-sidebar {
+    width: var(--adminlte-sidebar-width) !important;
+    min-width: var(--adminlte-sidebar-width) !important;
+    transform: translateX(0) !important;
+  }
+
+  body.sidebar-open .content-wrapper,
+  body.sidebar-open .wrapper {
+    margin-left: 0 !important;
+  }
+}
+
+/* Force header above sidebar when both are fixed */
+.main-header {
+  z-index: 1055 !important;
+}
+
+.main-sidebar {
+  z-index: 1038 !important;
+}
+
+#sidebar-overlay {
+  z-index: 1037 !important;
+}
+
+.forgot-modal__close:hover {
+  background-color: rgba(0,0,0,0.06);
+}
+.qb-modal .forgot-modal__close {
+  color: #000 !important;
+  background: transparent !important;
+  border: none !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+
+/* Ensure qb-modal container is a positioned element so absolute close button can sit in top-right */
+.qb-modal {
+  position: relative;
+}
+
+/* Override: убрать нижний паддинг у карточки товара (вариант one) */
+.single-product-box.one {
+  padding-bottom: 0 !important;
+}
+
+/* Override: убрать нижний margin у big-product slider-for (slick) */
+.big-product.single-product-one.slider-for.slick-initialized.slick-slider {
+  margin-bottom: 0 !important;
+}
+
+/* NOTE: removed global override of .slick-track transform because it
+   prevented Slick from moving slides (translate3d). Slick requires
+   transform on .slick-track to animate slides; do not disable it globally. */
+
+/* Place the close button in the top-right corner of the modal */
+.qb-modal .forgot-modal__close {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  transform: none !important;
+  padding: 0 !important;
+}
+
+/* Strong override for close button inside quick-buy modal to ensure black color and top-right placement */
+.qb-backdrop .qb-modal .forgot-modal__close {
+  color: #000 !important;
+  background: transparent !important;
+  border: none !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  z-index: 10001 !important;
+}
+.forgot-modal__title { font-weight: 700; margin: 4px 0 12px; }
+.forgot-modal__body { margin-top: 6px; }
+
+/* Input invalid highlight */
+input.is-invalid,
+select.is-invalid,
+textarea.is-invalid {
+  border-color: var(--thm-danger) !important;
+  box-shadow: 0 0 0 0.2rem rgb(255 77 79 / 25%) !important;
+}
+.invalid-feedback { color: var(--thm-danger) !important; }
+
+/* Disabled submit button styling: gray, not clickable */
+button[disabled] {
+  background: #c0c0c0 !important;
+  color: #6b6b6b !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  opacity: 0.85 !important;
+  box-shadow: none !important;
+  border-color: #b7b7b7 !important;
+}
+
+/* Keep hover state from changing appearance when disabled */
+button[disabled]:hover {
+  background: #c0c0c0 !important;
+}
+
+/* (Duplicate block removed) */
+
+/* Modal styles */
+.verify-modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 45%);
+  z-index: 2000;
+}
+
+.verify-modal {
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  width: 92%;
+  max-width: 520px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 20%);
+  text-align: center;
+  position: relative;
+}
+
+.verify-close {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.verify-modal h2 { margin-top: 0; margin-bottom: 8px; }
+.verify-modal p { color: #4b5563; }
+.verify-modal .muted { color: #6b7280; font-size: 0.95rem; margin-top: 8px; }
+.verify-modal .muted.second-line { margin-top: 4px; }
+.verify-modal .main-verif { font-weight: 500; margin: 8px 0; }
+.divider { height: 1px; background: #e5e7eb; width: 100%; margin: 12px 0; }
+.modal-actions { margin-top: 16px; display: flex; justify-content: center; }
+.modal-actions .btn--primary { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; line-height: 1; padding: 10px 18px; border-radius: 10px; vertical-align: middle; }
+
+.btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.notfound-page {
+  padding: 80px 20px;
+  min-height: 60vh;
+}
+
+.notfound-inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.notfound-image img {
+  max-width: 320px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.notfound-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 18px;
+  margin-bottom: 8px;
+}
+
+.notfound-text {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 22px;
+}
+
+/* кнопка .btn-home присутствует ниже в файле (объединено) */
+
+/* Ensure New Arrivals product images match the Products.vue sizing (1000x1200 ratio)
+   and use object-fit:cover so all cards are uniform. */
+/* (Duplicate .catagory-slider-three block removed) */
+
+/* Overrides to prevent hover swap and keep only smooth zoom */
+.no-hover-swap:hover .first-img { transform: scale(1.06); opacity: 1 !important; visibility: visible !important; }
+.no-hover-swap .hover-img { display: none !important; }
+.no-hover-swap a.d-block::before,
+.no-hover-swap a.d-block::after { display: none !important; content: "" !important; background: transparent !important; }
+
+/* Minimal styles used on cart page — removed unused quickview/slider/product styles */
+.thumb-box img { width: 96px; height: 64px; object-fit: cover; display: block; border-radius: 4px; }
+.thumb-box .title h5 { margin: 0; font-size: 15px; }
+.qtySelector { display: flex; align-items: center; gap: 8px; border: 1px solid #ddd; padding: 6px 8px; }
+.qtySelector .qtyValue { width: 56px; text-align: center; border: 0; outline: none; margin: 0 auto; display: block; padding: 0; font-weight: 700; }
+
+/* Убираем стрелки (spinner) у числового инпута и центруем значение */
+input.qtyValue,
+.qtySelector .qtyValue {
+  -webkit-appearance: textfield; /* Safari/Chrome */
+  appearance: textfield;
+  -moz-appearance: textfield; /* Firefox */
+  text-align: center;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  font-weight: 700;
+}
+
+/* Chrome, Safari, Edge, Opera */
+input.qtyValue::-webkit-outer-spin-button,
+input.qtyValue::-webkit-inner-spin-button,
+.qtySelector .qtyValue::-webkit-outer-spin-button,
+.qtySelector .qtyValue::-webkit-inner-spin-button {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number].qtyValue {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.cart-check-out-list li .left p,
+.cart-check-out-list li .right p { margin: 0; }
+.remove { cursor: pointer; color: #777; }
+.remove:hover { color: #c0392b; }
+
+/* Увеличить левый/правый margin для конкретного ряда внутри контейнера (5x больше) */
+.container > .row.wow.fadeInUp.animated {
+  margin-left: -200px !important;
+  margin-right: -200px !important;
+  box-sizing: border-box;
+}
+
+@media (max-width: 991px) {
+  .container > .row.wow.fadeInUp.animated {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+/* Extracted styles from inline attributes */
+.breadcrumb-bg {
+  background-image: url("/assets/images/inner-pages/breadcum-bg.png");
+  background-size: cover;
+  background-position: center center;
+}
+
+.order-box {
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.order-box {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+.order-title { margin-top: 0; margin-bottom: 12px; }
+
+.order-thumbs-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.order-thumb-item { list-style: none; }
+.order-thumb-img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid #eee; display: block; }
+
+.order-count-bubble {
+  margin-left: 6px;
+  color: #777;
+  border: 1px solid #eee;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+.checkout-box {
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 20px;
+}
+.checkout-title { margin-top: 0; margin-bottom: 12px; }
+.cart-check-out-list { padding: 0; margin: 0 0 12px; list-style: none; }
+.cart-row { display: flex; justify-content: space-between; padding: 12px 0; }
+.cart-row.subtotal-row { padding: 8px 0 0; margin-bottom: 0; border-bottom: none; }
+.cart-row.total-row { padding: 12px 0; border-bottom: none; }
+.cart-row .left p,
+.cart-row .right p { margin: 0; }
+.subtotal-label { color: #777; }
+.total-label { font-weight: 600; }
+.total-value { color: #ff9f78; font-weight: 700; }
+
+.apply-coupon { display: flex; gap: 8px; }
+
+.checkout-box .apply-coupon {
+  border-top: 1px solid #f1f1f1;
+  padding-top: 20px;
+}
+.coupon-input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 2px; }
+.btn-apply { padding: 10px 12px; background: #111; color: #fff; border: 0; width: auto; display: inline-block; }
+
+.cart-actions { display: flex; gap: 12px; margin-top: 20px; }
+.btn-continue,
+.btn-update { flex: 1; padding: 12px; border: 1px solid #222; background: #fff; }
+
+/* Make primary checkout button fill remaining horizontal space */
+.cart-actions .btn--primary {
+  flex: 1 1 auto;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Disabled primary button (grey, not interactive) */
+.cart-actions .btn--primary[disabled],
+.btn--primary.style2[disabled] {
+  background: #d1d1d1 !important;
+  color: #7a7a7a !important;
+  border-color: #d1d1d1 !important;
+  cursor: not-allowed !important;
+  opacity: 0.9 !important;
+  pointer-events: none !important;
+}
+
+/* --------------------------------------------------------------- */
+
+/* 🔥 FIX: Убираем длинную линию у cart-row (любую, откуда бы ни пришла) */
+
+/* --------------------------------------------------------------- */
+.cart-row,
+.cart-check-out-list li.cart-row,
+.cart-row.total-row,
+.cart-row.subtotal-row {
+  border: none !important;
+}
+
+.cart-row::before,
+.cart-row::after {
+  display: none !important;
+  border: none !important;
+  content: none !important;
+}
+
+/* --------------------------------------------------------------- */
+
+/* Выровнять заголовки в боксе и уменьшить форму checkout-form      */
+
+/* --------------------------------------------------------------- */
+.order-box .order-title,
+.checkout-box .checkout-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.checkout-form label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: #333; }
+
+.checkout-form .coupon-input,
+.checkout-form textarea {
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 2px;
+  height: 46px;
+  box-sizing: border-box;
+  border: 1px solid #ddd;
+}
+.checkout-form textarea { height: 90px; padding-top: 10px; }
+.checkout-form .cart-actions { margin-top: 12px; }
+.checkout-form .cart-actions .btn-apply { padding: 10px 12px; }
+
+/* Override global button width (button { width:100% }) for coupon apply button */
+.apply-coupon .btn-apply { flex: 0 0 auto; width: auto; }
+
+.phone-help { display: block; margin-top: 6px; font-size: 14px; color: #666; }
+
+/* Ставим чекбокс и подпись на одну строку внутри checkout-form */
+.checkk .form-check { display: flex; align-items: center; gap: 8px; }
+.checkk .form-check input[type="checkbox"] { width: 16px; height: 16px; margin: 0; }
+.checkout-form .checkk .form-check label { display: inline-block; margin: 0 0 0 6px; font-size: 14px; font-weight: 400; color: #333; }
+
+/* Styles for renamed agree-box (keeps same layout) */
+.agree-box .form-check { display: flex; align-items: center; gap: 8px; }
+.agree-box .form-check input[type="checkbox"] { width: 16px; height: 16px; margin: 0; }
+.agree-box .form-check label { display: inline-block; margin: 0 0 0 5px; font-size: 14px; font-weight: 700; color: #333; }
+
+/* Modal styles (global) — used by teleported success modal */
+.forgot-modal__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 45%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+}
+
+.forgot-modal__dialog {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 25%);
+  position: relative;
+}
+
+.forgot-modal__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10;
+}
+.forgot-modal__title { font-weight: 700; margin: 4px 0 12px; }
+.forgot-modal__body { margin-top: 6px; }
+
+/* layout */
+.notfound-page {
+  padding: 80px 20px;
+  min-height: 60vh;
+}
+
+.notfound-inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.notfound-image img {
+  max-width: 320px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.notfound-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 18px;
+  margin-bottom: 8px;
+}
+
+.notfound-text {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 22px;
+}
+
+/* 🔥 кнопка как на фото */
+.btn-home {
+  padding: 14px 34px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  background:
+    linear-gradient(
+      135deg,
+      #ffb347 0%,
+      #ff8c42 100%
+    );
+  box-shadow:
+    0 8px 18px rgb(255 140 66 / 35%),
+    inset 0 1px 0 rgb(255 255 255 / 35%);
+  transition: all 0.25s ease;
+}
+
+.btn-home:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 24px rgb(255 140 66 / 45%),
+    inset 0 1px 0 rgb(255 255 255 / 40%);
+}
+
+.btn-home:active {
+  transform: translateY(0);
+  box-shadow:
+    0 6px 12px rgb(255 140 66 / 35%),
+    inset 0 2px 6px rgb(0 0 0 / 15%);
+}
+
+/* mobile */
+@media (max-width: 576px) {
+  .notfound-image img {
+    max-width: 220px;
+  }
+
+  .notfound-title {
+    font-size: 22px;
+  }
+
+  .btn-home {
+    padding: 12px 26px;
+    font-size: 15px;
+  }
+}
+
+/* Сделано глобально в этом файле по запросу */
+.contact-page-info {
+  position: relative;
+  display: block;
+  background: #fff;
+}
+
+/* Mobile: уменьшить высоту поисковой строки внутри .header-search.m-0.p-0.w-100.mt-2 на ~20% */
+@media (max-width: 992px) {
+  .header-search.m-0.p-0.w-100.mt-2 .header-search__box {
+    height: 35px !important; /* уменьшенная высота (примерно 44px * 0.8) */
+    align-items: center !important;
+  }
+
+  .header-search.m-0.p-0.w-100.mt-2 .header-search__input {
+    height: 35px !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    line-height: 22px !important;
+  }
+
+  .header-search.m-0.p-0.w-100.mt-2 .header-search__btn {
+    height: 35px !important;
+    width: 35px !important;
+    min-width: 35px !important;
+    line-height: 35px !important;
+  }
+}
+
+/* Mobile: уменьшить padding слева/справа для .container внутри .mobile-menu__menu-top в 2 раза */
+@media (max-width: 992px) {
+  .mobile-menu__menu-top > .container,
+  .mobile-menu__menu-top .container {
+    padding-left: calc(var(--sp-md) / 2) !important; /* var(--sp-md)=16px → 8px */
+    padding-right: calc(var(--sp-md) / 2) !important;
+  }
+}
+
+.contact-page-info__single {
+  border: 1px solid #ebebeb;
+  padding: 60px 50px 56px;
+  display: -webkit-box;
+  display: flexbox;
+  display: flex;
+  box-sizing: border-box;
+  height: 100%;
+}
+
+/* Styles moved from inline to keep template clean */
+.faq-contact-card-inner {
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 28px;
+}
+
+.faq-contact-title {
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.faq-question-textarea {
+  width: 100%;
+  max-height: 220px; /* ограничение по высоте, чтобы внутри был скролл */
+  height: auto; /* allow content grow until max-height */
+  border-radius: 6px;
+  border: 1px solid #f0f0f0;
+  padding: 18px 12px 12px; /* увеличенный верхний отступ */
+  background: #f7f7f7;
+  margin-bottom: 8px;
+  resize: none;
+  overflow-y: auto; /* включаем вертикальную прокрутку (колесико мыши) */
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.faq-phone-input {
+  width: 100%;
+  height: 44px;
+  border-radius: 6px;
+  border: 1px solid #f0f0f0;
+  padding: 8px 12px;
+  background: #f7f7f7;
+  margin-bottom: 18px;
+}
+
+.agree-box { margin: 0 0 18px; }
+.agree-box .form-check { display: flex; align-items: center; gap: 8px; }
+.agree-box .form-check input[type="checkbox"] { width: 16px; height: 16px; margin: 0; }
+.agree-box .form-check label { display: inline-block; margin: 0 0 0 5px; font-size: 14px; color: #333; }
+
+.disabled-btn { opacity: 0.6; cursor: not-allowed; pointer-events: none; }
+
+.contact-page-info__single .thumb {
+  margin-right: 30px;
+  min-width: 42px;
+}
+
+.contact-page-info__single .contact-box h4 {
+  padding-bottom: 16px;
+}
+
+.contact-page-info__single .contact-box ul li p a {
+  color: var(--thm-gray);
+  font-weight: 300;
+}
+
+.contact-page-info__single .contact-box ul li p a:hover {
+  color: var(--thm-base);
+}
+
+/* Локальные вспомогательные правила */
+
+/* Плавная анимация для аккордеона */
+.accordion-collapse {
+  overflow: hidden;
+}
+
+/* Обеспечиваем правильное масштабирование иконок внутри .thumb */
+.contact-page-info__single .thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* Доп. контейнер для точной ширины/высоты иконок */
+.contact-page-info__single .thumb {
+  margin-right: 30px !important;
+  width: 42px !important;
+  height: 33px !important;
+  flex: 0 0 42px !important;
+  aspect-ratio: 42 / 33 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+/* Ensure columns inside .contact-page-info have equal heights: make column wrapper a flex container
+   so child .contact-page-info__single stretches to the tallest one. */
+.contact-page-info .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+/* Keep column widths as set by Bootstrap; make columns flex-containers in column direction
+   so their child .contact-page-info__single can stretch vertically without changing width. */
+.contact-page-info .row > [class*="col-"] {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-page-info .row > [class*="col-"] > .contact-page-info__single {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+/* Sidebar product thumbnail fixed size */
+.sidebar-box .sidebar-blog-post .img-box img {
+  width: 100px !important;
+  height: 90px !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* Локальное правило: растянуть кнопку "ПОЛУЧИТЬ ЗАКАЗ" на всю ширину контейнера в этом компоненте */
+.contact-card .contact-card-inner .btn--primary.style2.save-btn,
+.btn--primary.style2.save-btn {
+  display: block;
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Жёсткие overrides для баннера на этой странице — повышаем приоритет, чтобы
+   перебить глобальные правила (например, .absolute-content { height:100% }).
+   Оставляем содержимое баннера на своих местах, меняем только высоту контейнеров.
+*/
+
+/* Принудительно ограничиваем высоту контейнера баннера */
+.banner-style-3 .contant-box,
+.banner-style-3 .absolute-content {
+  height: 520px !important;
+  min-height: 520px !important;
+  max-height: 520px !important;
+}
+
+/* Принудительно задаём высоту фонового изображения (поддержка случаев
+   когда элемент имеет/не имеет класс "hundread-vh") */
+.banner-style-3 .bg-img,
+.banner-style-3 .bg-img.hundread-vh {
+  height: 520px !important;
+  min-height: 520px !important;
+  object-fit: cover !important;
+}
+
+/* Убедимся, что абсолютный слой не растягивает страницу и не выходит за пределы */
+.banner-style-3 {
+  overflow: hidden !important;
+}
+
+/* Mobile sidebar overlay and animations for Products page */
+@media (max-width: 767px) {
+  .shop-grid-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 85%;
+    max-width: 340px;
+    height: 100vh;
+    background: #ffffff;
+    z-index: 10060 !important;
+    transform: translateX(-110%);
+    transition: transform 0.35s cubic-bezier(.22,.9,.2,1);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .shop-grid-sidebar.active {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 10050 !important;
+    opacity: 0;
+    transition: opacity 0.35s cubic-bezier(.22,.9,.2,1);
+    pointer-events: none;
+  }
+
+  .sidebar-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Prevent background scrolling when sidebar is open */
+  body.no-scroll {
+    overflow: hidden !important;
+    touch-action: none !important;
+    position: relative !important;
+  }
+
+  /* Make sure overlay and sidebar hide/show smoothly */
+  .shop-grid-sidebar,
+  .sidebar-overlay {
+    will-change: transform, opacity;
+  }
+
+  /* Ensure content behind overlay isn't focusable/clickable (visual fallback) */
+  .sidebar-overlay { cursor: default; }
+}
+
+/* Контент внутри баннера: вертикальное центрирование без изменения структуры */
+.banner-style-3 .content-holder {
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Тёмный полупрозрачный оверлей поверх фонового изображения (чтобы
+   текст не сливался с картинкой). Псевдоэлемент размещён внутри
+   .contant-box и находится между изображением и контентом. */
+.banner-style-3 .contant-box {
+  position: relative; /* уже задано, но явно указываем для надёжности */
+}
+
+.banner-style-3 .contant-box::before {
+  content: "";
+  position: absolute;
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+  background: rgb(0 0 0 / 45%); /* полупрозрачный тёмный слой */
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Фоновое изображение должно быть позади оверлея */
+.banner-style-3 .bg-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover !important;
+}
+
+/* Контент (заголовки/кнопки/текст) — выше оверлея */
+.banner-style-3 .content-holder {
+  position: absolute;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Текст в баннере — белый для читаемости */
+.banner-style-3 .content-common,
+.banner-style-3 .content-common h1,
+.banner-style-3 .content-common h6,
+.banner-style-3 .content-common p,
+.banner-style-3 .content-common a,
+.banner-style-3 .content-common span {
+  color: #fff !important;
+}
+
+/* Слегка затемняем кнопку, если фон всё ещё яркий */
+.banner-style-3 .content-common .btn--primary {
+  background-color: rgb(255 255 255 / 8%); /* тонкий контурный вид */
+  border-color: rgb(255 255 255 / 12%);
+  color: #fff !important;
+}
+
+/* Мобильные размеры */
+@media (max-width: 991px) {
+  .banner-style-3 .contant-box,
+  .banner-style-3 .absolute-content,
+  .banner-style-3 .bg-img {
+    height: 360px !important;
+    min-height: 360px !important;
+    max-height: 360px !important;
+  }
+}
+
+@media (max-width: 575px) {
+  .banner-style-3 .contant-box,
+  .banner-style-3 .absolute-content,
+  .banner-style-3 .bg-img {
+    height: 260px !important;
+    min-height: 260px !important;
+    max-height: 260px !important;
+  }
+}
+
+/* Ensure New Arrivals product images match the Products.vue sizing (1000x1200 ratio)
+   and use object-fit:cover so all cards are uniform. */
+.catagory-slider-three .products-three-single {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100% !important;
+}
+
+.catagory-slider-three .products-three-single .products-three-single-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 6; /* enforces 1000x1200 proportions */
+  overflow: hidden;
+}
+
+.catagory-slider-three .products-three-single .products-three-single-img img,
+.catagory-slider-three .products-three-single .products-three-single-img .first-img,
+.catagory-slider-three .products-three-single .products-three-single-img .hover-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.catagory-slider-three .products-three-single .products-three-single-content {
+  padding: 12px 8px 16px;
+  margin-top: auto; /* push content to bottom so cards align */
+}
+
+/* Disabled state styling for newsletter subscribe button */
+.subscrib-btn.disabled,
+.subscrib-btn[disabled] {
+  opacity: 0.6 !important;
+  pointer-events: none !important;
+  cursor: not-allowed !important;
+}
+
+/* Make newsletter checkbox smaller and better aligned inside .newsLetter-one */
+.newsLetter-one input[type="checkbox"] {
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 6px 0 0 !important;
+  vertical-align: middle !important;
+  transform: scale(0.95);
+}
+
+.newsLetter-one label[for="newsletterAgree"] {
+  vertical-align: middle;
+  line-height: 1.2;
+  margin-bottom: 0 !important;
+}
+
+/* Layout: place email input and subscribe button side-by-side */
+.newsLetter-one__subscribe-box {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.newsLetter-one__subscribe-box input[type="email"] {
+  flex: 1 1 auto;
+  min-width: 0; /* allow input to shrink properly inside flex */
+}
+
+.newsLetter-one__subscribe-box .subscrib-btn {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 575px) {
+  .newsLetter-one__subscribe-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .newsLetter-one__subscribe-box .subscrib-btn {
+    width: 100%;
+  }
+}
+
+/* Increase top margin for the newsletter form-group to 16px (override bootstrap mt-2) */
+.newsLetter-one .form-group.d-flex.mt-2 {
+  margin-top: 16px !important;
+}
+
+/* Override older absolute-layout styles for the style-two variant so
+   input and button sit side-by-side without overlap. */
+.newsLetter-one.style-two .newsLetter-one__subscribe-box {
+  display: flex !important;
+  gap: 8px;
+  align-items: center;
+}
+
+.newsLetter-one.style-two .newsLetter-one__subscribe-box input[type="email"] {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  padding-right: 12px !important;
+  min-width: 0; /* allow flex shrinking */
+}
+
+.newsLetter-one.style-two .newsLetter-one__subscribe-box .subscrib-btn {
+  position: static !important;
+  margin-left: 0 !important;
+  flex: 0 0 auto;
+}
+
+/* Ensure newsletter envelope icon is always 60x60 */
+.newsLetter-one .thumb .envelope-60 {
+  width: 60px !important;
+  height: 60px !important;
+  max-width: 60px !important;
+  max-height: 60px !important;
+  object-fit: contain !important;
+  display: inline-block !important;
+}
+
+/* Testimonials avatar: fill the container and avoid empty spaces */
+.review-one__aurthor .thumb {
+  width: 100px !important;
+  height: 100px !important;
+  overflow: hidden !important;
+  border-radius: 50% !important;
+  display: inline-block !important;
+  flex: 0 0 auto !important;
+}
+
+.review-one__aurthor .thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* Dark overlay for category tiles (catagory4) to improve text contrast */
+.catagory4 .catagory-single {
+  position: relative;
+  color: #fff;
+  overflow: hidden;
+  min-height: 235px; /* гарантируем высоту по умолчанию, чтобы контейнер не схлопывалcя */
+}
+
+.catagory4 .catagory-single .bg-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover;
+}
+
+.catagory4 .catagory-single.one.home3cat {
+  min-height: 500px; /* большая плитка слева */
+}
+
+.catagory4 .catagory-single::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 45%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.catagory4 .catagory-single .content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  color: #fff !important;
+  padding: 40px; /* preserve existing spacing */
+}
+
+.catagory4 .catagory-single .content h5,
+.catagory4 .catagory-single .content h3,
+.catagory4 .catagory-single .content .link {
+  color: #fff !important;
+}
+
+@media (max-width: 991px) {
+  .catagory4 .catagory-single::before { background: rgb(0 0 0 / 55%); }
+}
+
+/* Disable hover swap on this page for cards marked with .no-hover-swap */
+.no-hover-swap:hover .first-img { transform: scale(1.06); opacity: 1 !important; visibility: visible !important; }
+.no-hover-swap .hover-img { display: none !important; }
+.no-hover-swap a.d-block::before,
+.no-hover-swap a.d-block::after { display: none !important; content: "" !important; background: transparent !important; }
+
+/* Ensure controls are clickable inside no-hover-swap cards on desktop slider */
+.products-three-single.no-hover-swap .addcart,
+.products-three-single.no-hover-swap .products-grid__usefull-links,
+.products-three-single.no-hover-swap .products-grid__usefull-links a {
+  pointer-events: auto !important;
+  z-index: 10002 !important;
+}
+
+.card-img-top {
+  max-height: 220px;
+  object-fit: cover;
+}
+
+/* Hover zoom for product images (fixed aspect ratio 5:6 -> 1000x1200) */
+.products-three-single-img {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: 0 !important;
+  padding-top: 120%; /* height = 120% of width -> 5:6 */
+}
+
+/* Mobile: apply same hover/animation behavior for .catagory4.pt-60.pb-60 as on desktop */
+@media (max-width: 991px) {
+  .catagory4.pt-60.pb-60 .catagory-single {
+    overflow: hidden; /* ensure zoom doesn't show outside */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .catagory4.pt-60.pb-60 .catagory-single .first-img,
+  .catagory4.pt-60.pb-60 .catagory-single .bg-img {
+    transition: transform 0.35s ease, filter 0.35s ease;
+    transform-origin: center center;
+    will-change: transform;
+  }
+
+  .catagory4.pt-60.pb-60 .catagory-single:hover .first-img,
+  .catagory4.pt-60.pb-60 .catagory-single:active .first-img,
+  .catagory4.pt-60.pb-60 .catagory-single.touch-active .first-img {
+    transform: scale(1.06);
+  }
+
+  .catagory4.pt-60.pb-60 .catagory-single .content .link {
+    position: relative;
+    display: inline-block;
+    color: #fff !important;
+  }
+
+  .catagory4.pt-60.pb-60 .catagory-single .content .link::before {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    content: "";
+    background: #fa323c;
+    z-index: 2;
+    transition: width 0.3s linear;
+  }
+
+  .catagory4.pt-60.pb-60 .catagory-single:hover .content .link::before,
+  .catagory4.pt-60.pb-60 .catagory-single:active .content .link::before,
+  .catagory4.pt-60.pb-60 .catagory-single.touch-active .content .link::before,
+  .catagory4.pt-60.pb-60 .catagory-single .content .link:focus::before {
+    width: 100%;
+  }
+
+  /* keep headings and link text visible on mobile */
+  .catagory4.pt-60.pb-60 .catagory-single .content h5,
+  .catagory4.pt-60.pb-60 .catagory-single .content h3,
+  .catagory4.pt-60.pb-60 .catagory-single .content .link {
+    color: #fff !important;
+  }
+}
+
+.products-three-single-img img.first-img,
+.products-three-single-img .first-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease, filter 0.35s ease;
+  transform-origin: center center;
+}
+
+.products-three-single-img:hover img.first-img,
+.products-three-single-img:hover .first-img {
+  transform: scale(1.06);
+}
+
+/* Force image to remain visible: override any global hover overlays */
+.products-three-single-img a.d-block,
+.product-grid-two__img a.d-block {
+  background: transparent !important;
+}
+
+.products-three-single-img img.first-img,
+.product-grid-two__img img.first-img {
+  z-index: 1 !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+.products-three-single-img::before,
+.products-three-single-img::after,
+.product-grid-two__img::before,
+.product-grid-two__img::after {
+  background: transparent !important;
+  display: none !important;
+  content: "" !important;
+}
+
+/* Stronger overrides to ensure no overlay hides the image */
+.products-three-single-img a.d-block::before,
+.products-three-single-img a.d-block::after,
+.product-grid-two__img a.d-block::before,
+.product-grid-two__img a.d-block::after {
+  display: none !important;
+  background: transparent !important;
+  content: "" !important;
+}
+
+.products-three-single-img .addcart,
+.products-grid__usefull-links,
+.product-grid-two__overlay-box {
+  z-index: 10001 !important;
+}
+
+/* Выравниваем кнопки внутри оверлея карточки товара: ставим флекс и центрируем по вертикали */
+.product-grid-two__overlay-box {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px; /* расстояние между кнопками */
+}
+
+/* Убираем дополнительный верхний отступ на кнопках внутри оверлея и центрируем их */
+.product-grid-two__overlay-box .btn--primary.style2,
+.product-grid-two__overlay-box .addcart {
+  margin-top: 0 !important;
+  align-self: center !important;
+}
+
+/* Специфичная правка: центрируем кнопку "Добавить в корзину" в блоке похожих товаров */
+.recent-products .products-three-single-img .addcart {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: auto !important;
+  padding-left: 25px !important;
+  padding-right: 25px !important;
+}
+
+@media (min-width: 992px) {
+  /* На больших экранах запрещаем перенос текста внутри кнопки */
+  .recent-products .products-three-single-img .addcart {
+    white-space: nowrap !important;
+    overflow: visible !important;
+    max-width: none !important;
+  }
+}
+
+/* Vue quickview removed */
+
+/* Стили для слайдера цен */
+
+/* Scoped-стили для элементов noUiSlider внутри компонента.
+   В глобальном CSS заменено на обычный селектор: */
+.noUi-connect {
+  background: var(--thm-base) !important;
+}
+
+.noUi-handle {
+  background: var(--thm-base);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+}
+
+.noUi-target {
+  border-radius: 4px;
+  border: 1px solid #e6e6e6;
+}
+
+/* Скрывать элементы с набором классов на мобильных устройствах */
+@media (max-width: 767px) {
+  .col-xl-3.col-lg-6.col-md-6.col-sm-12.mt-30.wow.fadeInU-p.animated {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+/* Стили для блока соц-ссылок в футере */
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 12px;
+}
+.footer-brand .brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+.footer-brand .brand-icon img {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* Hover / focus animation for footer-brand icons */
+.footer-brand .brand-icon {
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+.footer-brand .brand-icon:focus {
+  outline: 2px solid rgba(0,0,0,0.08);
+  outline-offset: 2px;
+}
+.footer-brand .brand-icon:hover,
+.footer-brand .brand-icon:focus {
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  background-color: #f7f7f7;
+}
+.footer-brand .brand-icon img {
+  transition: transform 220ms cubic-bezier(.2,.9,.3,1);
+}
+.footer-brand .brand-icon:hover img,
+.footer-brand .brand-icon:focus img {
+  transform: rotate(-10deg) scale(1.02);
+}
+
+/* Мобильная версия: убрать боковые маргины у footer-brand */
+@media (max-width: 991px) {
+  .footer-brand.d-block.d-lg-none {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    justify-content: flex-start; /* при необходимости поставить в центр: center */
+  }
+}
+
+.output-price {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.filterbtn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 8px;
+  background: var(--thm-base);
+  border: none;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.filterbtn:hover {
+  background: #f5b598;
+}
+
+/* Красная подсветка для невалидных полей ввода цены */
+.is-invalid {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 0.15rem rgb(220 53 69 / 12%) !important;
+
+  /* Убираем иконку в конце инпута (bootstrap добавляет background-image через CSS) */
+  background-image: none !important;
+  background-repeat: no-repeat !important;
+  background-position: right center !important;
+  padding-right: 0.75rem !important;
+}
+
+/* Active tag styles: делаем кликнутую метку тёмной, не затрагивая заголовок h4 */
+.popular-tag li a.active {
+  background: #222; /* тёмный фон */
+  color: #fff !important; /* светлый текст */
+  padding: 6px 10px;
+  border-radius: 4px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.popular-tag li a {
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* Увеличиваем внутреннюю ширину страницы только для этого компонента,
+   чтобы шесть блоков категорий могли влезть без изменения их размеров. */
+.container {
+  max-width: 1400px; /* увеличенная внутренняя ширина */
+}
+
+/* Выстраиваем список категорий в один ряд и не позволяем элементам сжиматься */
+.product-categories-one__inner ul {
+  display: flex;
+  gap: 20px;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: space-between;
+}
+
+.product-categories-one__inner ul li {
+  flex: 0 0 auto; /* фиксируем ширину по содержимому, не сжимаем */
+}
+
+/* Немного расширим внутренние отступы секции, чтобы страница казалась "больше изнутри" */
+.product-categories-one {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* Гарантируем корректное отображение изображений внутри карточек категорий */
+.product-categories-one__inner .img-box .inner img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .product-grid-two.list {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .product-grid-two.list .product-grid-two__img {
+    width: 100%;
+    flex: none;
+
+    /* keep aspect ratio on small screens instead of fixed height */
+    height: auto;
+    aspect-ratio: 5 / 6;
+    overflow: hidden;
+  }
+}
+
+/* Ensure list-layout product images always follow 1000x1200 (5:6) aspect ratio
+   and fill the container without distortion. Placed at the end to override
+   earlier template/global rules. */
+.product-grid-two.list .product-grid-two__img {
+  /* width is controlled by layout (40%/60% or 80% on mobile) */
+  aspect-ratio: 5 / 6; /* 1000 / 1200 */
+  height: auto;
+  overflow: hidden;
+  display: block;
+}
+
+.product-grid-two.list .product-grid-two__img img,
+.product-grid-two.list .product-grid-two__img .first-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* Ограничение для текста описания в списочном представлении: обрезаем и ставим многосстрочный ellipsis */
+.product-grid-two.list .product-grid-two-content .text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* показывать максимум 2 строки, при необходимости изменить */
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal; /* разрешаем переносы строк */
+  word-break: break-word; /* перенос длинных слов */
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+/* Disable hover image swap for cards marked with .no-hover-swap: keep only smooth zoom */
+.no-hover-swap:hover .first-img {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: scale(1.06) !important;
+}
+
+.no-hover-swap .hover-img {
+  display: none !important;
+}
+
+.card-img-top {
+  max-height: 220px;
+  object-fit: cover;
+}
+
+/* Vue quickview styles removed */
+
+/* Force-hide legacy static popups so they don't show inline on the page */
+.product-grid__quick-view-popup { display: none !important; }
+
+/* Vue quickview styles */
+.vue-quickview.popup-large { max-width: 980px; width: 92%; margin: 40px auto; position: relative; border-radius: 8px; padding: 22px; box-shadow: 0 10px 30px rgb(0 0 0 / 25%); }
+.vue-quickview-inner.popup-row { display: flex; gap: 28px; align-items: flex-start; }
+.popup-left { width: 46%; display: flex; flex-direction: column; gap: 12px; }
+.thumbs { width: 84px; }
+.thumbs ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.thumbs li { width: 72px; height: 72px; border: 1px solid #eee; padding: 6px; box-sizing: border-box; background: #fff; }
+.thumbs li.active { border-color: var(--thm-base); box-shadow: 0 0 0 3px rgb(247 198 176 / 8%); }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.main-image { flex: 1; display: flex; align-items: center; justify-content: center; }
+.main-image img { width: 100%; height: 420px; object-fit: contain; background: #f6f6f6; border-radius: 4px; }
+.gallery-nav { margin-top: 18px; display: flex; gap: 16px; justify-content: flex-start; }
+
+.nav-btn {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: var(--thm-base);
+  border-color: var(--thm-base);
+  color: white;
+}
+
+.popup-product-thumb.active {
+  border-color: var(--thm-base);
+  box-shadow: 0 0 0 2px rgb(247 198 176 / 50%);
+}
+
+.popup-product-single-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.popup-product-single-image img {
+  max-width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+}
+.popup-right { width: 54%; padding: 6px 8px; }
+.popup-title { font-size: 26px; margin: 0 0 6px; font-weight: 700; }
+.ratting { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.ratting i { color: #f4a261; margin-right: 3px; }
+.price h2 { color: #ff9f78; font-size: 30px; margin: 6px 0; font-weight: 700; }
+.price h2 del { color: #777; margin-left: 10px; font-size: 14px; font-weight: 400; }
+.color-varient { margin: 10px 0; }
+.color-varient .color-name { display: inline-block; width: 18px; height: 18px; border-radius: 50%; margin-right: 8px; border: 1px solid #eee; }
+
+.popup-right-content .ratting {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.popup-right-content .ratting span {
+  font-weight: 500;
+  padding-left: 10px;
+}
+
+.popup-right-content p.text {
+  font-size: 18px;
+  padding-top: 10px;
+}
+
+.popup-right-content .price {
+  display: -webkit-box;
+  display: flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  padding: 30px 0;
+}
+
+.popup-right-content .price h2 {
+  color: var(--thm-base);
+  display: -webkit-box;
+  display: flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+
+.popup-right-content .price del {
+  padding-left: 10px;
+  font-size: 16px;
+  color: var(--thm-black);
+}
+
+.popup-right-content .price h6 {
+  font-weight: 600;
+  padding-left: 15px;
+}
+
+.popup-right-content .add-product {
+  padding: 14px 0 30px;
+}
+
+.popup-right-content .add-product h6 {
+  text-transform: uppercase;
+  font-weight: 600;
+  padding-bottom: 22px;
+}
+
+.popup-right-content .button-group {
+  display: -webkit-box;
+  display: flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+
+.popup-right-content .button-group .btn--primary,
+.popup-right-content .button-group .qtySelector {
+  width: 200px;
+  height: 52px;
+}
+
+.popup-right-content .button-group .qtySelector {
+  margin-right: 30px;
+}
+
+.qtySelector {
+  display: -webkit-box;
+  display: flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  border: 1px solid var(--thm-black);
+  padding: 5px 20px;
+}
+
+.qtySelector input {
+  border: 0 solid rgb(255 255 255 / 0%);
+  box-shadow: none;
+  box-shadow: none;
+  padding: 0 0 0 40px;
+  font-size: 18px;
+  color: var(--thm-black);
+}
+
+.qtySelector input::input-placeholder {
+  color: var(--thm-black);
+  font-size: 18px;
+}
+
+.qtySelector input::placeholder {
+  color: var(--thm-black);
+  font-size: 18px;
+}
+
+.qtySelector input:input-placeholder {
+  color: var(--thm-black);
+  font-size: 18px;
+}
+
+.qtySelector input::input-placeholder {
+  color: var(--thm-black);
+  font-size: 18px;
+}
+
+.qtySelector input::placeholder {
+  color: var(--thm-black);
+  font-size: 18px;
+}
+
+.qtySelector span {
+  height: 30px;
+  width: 30px;
+  min-width: 30px;
+  display: -webkit-box;
+  display: flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  color: var(--thm-black);
+  background: var(--thm-white);
+  line-height: 0px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.qtySelector span:hover {
+  background: var(--thm-base);
+  color: var(--thm-white);
+}
+.payment-method { margin-top: 18px; display: flex; gap: 12px; align-items: center; justify-content: flex-start; }
+.payment-method img { height: 28px; }
+.vue-quickview-overlay { position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: rgb(0 0 0 / 55%); display: flex; align-items: center; justify-content: center; z-index: 99999; }
+
+.noUi-connect {
+  background: var(--thm-base) !important;
+}
+
+.noUi-handle {
+  background: var(--thm-base);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+}
+
+.noUi-target {
+  border-radius: 4px;
+  border: 1px solid #e6e6e6;
+}
+
+.output-price {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.filterbtn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 8px;
+  background: var(--thm-base);
+  border: none;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.filterbtn:hover {
+  background: #f5b598;
+}
+
+/* Active tag styles: делаем кликнутую метку тёмной, не затрагивая заголовок h4 */
+.popular-tag li a.active {
+  background: #222; /* тёмный фон */
+  color: #fff !important; /* светлый текст */
+  padding: 6px 10px;
+  border-radius: 4px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.popular-tag li a {
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* Ensure slick-inserted arrow icons use the flaticon font from global style.css */
+.arrow-back.slick-arrow i[class^="flaticon-"],
+.arrow-back.slick-arrow i[class*=" flaticon-"],
+.arrow-next.slick-arrow i[class^="flaticon-"],
+.arrow-next.slick-arrow i[class*=" flaticon-"] {
+  font-family: flaticon !important;
+  font-style: normal;
+  font-weight: normal !important;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: inline-block;
+}
+
+/* Ensure flaticon pseudo-icons are centered inside their container */
+i[class^="flaticon-"],
+i[class*=" flaticon-"] {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+i[class^="flaticon-"]:before,
+i[class*=" flaticon-"]:before {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  line-height: 1 !important;
+  text-align: center !important;
+}
+
+/* Make icon visible and sized inside the arrow buttons */
+.arrow-back.slick-arrow i,
+.arrow-next.slick-arrow i { font-size: 18px; color: inherit; }
+
+/* Унифицируем все изображения на странице товара: 3:4 (width:height = 3:4), max-width:100% */
+.single-product-box .single-item,
+.navholder .single-item,
+.product-slicknav .single-item {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  display: block;
+}
+
+.single-product-box .single-item img,
+.navholder .single-item img,
+.product-slicknav .single-item img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover; /* crop and fill */
+  object-position: center center;
+  display: block;
+}
+
+/* Ensure thumbnails in nav also keep the same aspect ratio */
+.product-slicknav .single-item { box-sizing: border-box; }
+
+/* Fallback for older browsers: set explicit height for very narrow screens if needed */
+@supports not (aspect-ratio: 4/3) {
+  .single-product-box .single-item,
+  .navholder .single-item,
+  .product-slicknav .single-item { height: calc((100vw) * 4 / 3); }
+}
+
+/* Ensure similar products use zoom-only when marked */
+.no-hover-swap:hover .first-img { transform: scale(1.06) !important; opacity: 1 !important; visibility: visible !important; }
+.no-hover-swap .hover-img { display: none !important; }
+.no-hover-swap a.d-block::before,
+.no-hover-swap a.d-block::after { display: none !important; content: "" !important; background: transparent !important; }
+
+/* Fix: гарантируем корректное отображение стрелок slick (и совместимость с классами arrow-back/arrow-next) */
+.arrow-back.slick-arrow,
+.slick-prev {
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 6%);
+  color: #333;
+}
+
+.arrow-next.slick-arrow,
+.slick-next {
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 6%);
+  color: #333;
+}
+
+.arrow-back.slick-arrow:hover,
+.arrow-next.slick-arrow:hover,
+.slick-prev:hover,
+.slick-next:hover {
+  background: var(--thm-base);
+  border-color: var(--thm-base);
+  color: #fff;
+}
+
+.slick-disabled,
+.arrow-back.slick-disabled,
+.arrow-next.slick-disabled {
+  opacity: 0.45 !important;
+  pointer-events: none !important;
+}
+
+/* Ограничиваем ширину и поведение .catagory-slider чтобы не растягивался */
+.catagory-slider {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.catagory-slider .products-grid-one {
+  box-sizing: border-box;
+  padding: 6px;
+}
+
+.catagory-slider img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Mobile: показываем стрелки Slick под слайдером, как в .reviewOneSlider */
+@media (max-width: 768px) {
+  .slick-slider {
+    position: relative !important;
+    padding-bottom: 50px !important; /* отступ под стрелки, как в reviewOneSlider */
+    overflow: visible !important;
+  }
+
+  /* Разрешаем .slick-list не обрезать элементы вне области (стрелки под слайдером) */
+  .slick-slider .slick-list {
+    overflow: visible !important;
+  }
+
+  .slick-slider .arrow-back.slick-arrow,
+  .slick-slider .arrow-next.slick-arrow {
+    display: inline-flex !important;
+    position: absolute !important;
+    bottom: 0 !important; /* располагаем по линии нижнего паддинга */
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    border: 1px solid #e6e6e6 !important;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 6%) !important;
+    color: #333 !important;
+    transform: translateX(-50%) !important;
+    z-index: 1100 !important; /* выше фиксированного хедера (1050) */
+  }
+
+  .slick-slider .arrow-next.slick-arrow { left: calc(50% + 15px) !important; top: unset !important; }
+  .slick-slider .arrow-back.slick-arrow { left: calc(50% - 55px) !important; top: unset !important; }
+
+  .slick-slider .arrow-back.slick-arrow i,
+  .slick-slider .arrow-next.slick-arrow i { font-size: 18px; color: inherit; }
+}
+
+/* Force-show arrows on mobile even when slick marks them as hidden (slick-hidden) */
+@media (max-width: 768px) {
+  .slick-arrow.slick-hidden {
+    display: inline-flex !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Унификация: расположение и внешний вид стрелок снизу по центру для всех слайдеров (только мобильные) */
+  .slick-prev, .slick-next, .arrow-back.slick-arrow, .arrow-next.slick-arrow, .owl-prev, .owl-next {
+    position: absolute !important;
+    bottom: 0 !important;
+    top: unset !important;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    border: 1px solid #e6e6e6 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06) !important;
+    color: #333 !important;
+    transform: translateX(-50%) !important;
+    z-index: 1200 !important;
+    font-size: 0 !important; /* hide textual fallback */
+    line-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Left/Right placement — центр снизу */
+  .slick-prev, .arrow-back.slick-arrow, .owl-prev { left: calc(50% - 55px) !important; }
+  .slick-next, .arrow-next.slick-arrow, .owl-next { left: calc(50% + 15px) !important; }
+
+  /* Скрываем оригинальные <i> если они пустые, и используем псевдоэлемент для стрелки */
+  /* Показываем flaticon-иконки внутри кнопок на мобильных и скрываем CSS-псевдоэлементы */
+  .slick-prev i, .slick-next i, .arrow-back.slick-arrow i, .arrow-next.slick-arrow i, .owl-prev i, .owl-next i {
+    display: inline-block !important;
+    font-family: flaticon !important;
+    font-style: normal;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 18px !important;
+    color: inherit !important;
+  }
+
+  /* Force correct color/font in container.auto-container where inherited color may hide icon */
+  .container.auto-container .slick-prev i,
+  .container.auto-container .slick-next i,
+  .container.auto-container .arrow-back.slick-arrow i,
+  .container.auto-container .arrow-next.slick-arrow i {
+    display: inline-block !important;
+    font-family: flaticon !important;
+    font-size: 18px !important;
+    color: #333 !important; /* ensure visible */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Ensure mobile menus are above slider arrows without changing button positions */
+  .menu-nav, .mobile-menu {
+    position: relative;
+    z-index: 99999 !important;
+  }
+
+  /* Keep slick arrows visually below menus on mobile (positions unchanged) */
+  .slick-prev, .slick-next, .arrow-back.slick-arrow, .arrow-next.slick-arrow {
+    z-index: 5 !important;
+  }
+
+  .slick-prev::before, .arrow-back.slick-arrow::before, .owl-prev::before,
+  .slick-next::before, .arrow-next.slick-arrow::before, .owl-next::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* Hover state */
+  .slick-prev:hover, .slick-next:hover, .arrow-back.slick-arrow:hover, .arrow-next.slick-arrow:hover, .owl-prev:hover, .owl-next:hover {
+    background: var(--thm-base) !important;
+    border-color: var(--thm-base) !important;
+    color: #fff !important;
+  }
+
+}
+
+/* Убедимся, что slick инициализирует слайды корректно внутри flex-контейнера */
+.catagory-slider .slick-list {
+  overflow: hidden;
+}
+
+.catagory-slider .slick-slide {
+  display: block;
+}
+
+/* Отступы перед кнопками: Add to Cart (btn--primary style2) и Buy It Now */
+.btn--primary.style2 {
+  margin-top: 16px;
+}
+
+/* На странице избранного убираем отступ сверху у кнопок "Добавить в корзину" */
+.wishlist .btn--primary.style2 {
+  margin-top: 0 !important;
+}
+
+.shop-details-top-buy-now-btn {
+  margin-top: 16px;
+}
+
+/* Одинаковые отступы и выравнивание влево для блоков описания и характеристик */
+.product-drescription {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.product-drescription .description-block,
+.product-drescription .content-block {
+  box-sizing: border-box;
+
+  /* точные отступы: сверху 23px, слева 20px; остальные отступы — 0 */
+  padding-top: 12px;
+  padding-left: 10px;
+  padding-right: 0;
+  padding-bottom: 0;
+  margin: 0 !important; /* убираем все внешние отступы */
+  text-align: left; /* выравнивание текста влево */
+}
+
+/* Если внутри используются общие заголовки с центровкой, переопределим их для этих блоков */
+.product-drescription .section-title,
+.product-drescription h3,
+.product-drescription h4 {
+  text-align: left !important;
+  margin-top: 0;
+}
+
+/* Точные правила для параграфов и контента (включая v-html .product-content) */
+.product-drescription .description-block p,
+.product-drescription .content-block p,
+.product-drescription .content-block .product-content {
+  padding-top: 12px;
+  padding-left: 10px;
+  padding-right: 0;
+  padding-bottom: 0;
+  margin: 0 !important;
+  text-align: left;
+}
+.order-card { background: #fff; border: 1px solid #eee; padding: 16px; border-radius: 6px; }
+.order-header h3 { margin: 0 0 8px; }
+.order-meta p { margin: 4px 0; }
+.order-items ul { margin: 8px 0 0 18px; }
+.card-header .btn { margin-right: 8px; }
+.privacy-policy .content h3 { margin-bottom: 1rem; }
+.privacy-policy .content h4 { margin-top: 1.25rem; margin-bottom: 0.5rem; }
+.privacy-policy .content p { margin-bottom: 0.75rem; }
+
+.profile-tab {
+  display: block;
+}
+
+.tabs-content__single.profile-tab {
+  margin-top: 0;
+}
+
+@media (max-width: 991px) {
+  .my-account-page {
+    overflow-x: hidden !important;
+  }
+
+  .my-account-page .row {
+    flex-direction: column !important;
+  }
+
+  .my-account-page .col-xl-3.col-lg-4 {
+    order: -1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding-bottom: 20px !important;
+  }
+
+  .my-account-page .col-lg-7 {
+    order: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .my-account-page .col-xl-3.col-lg-4,
+  .my-account-page .col-lg-7 {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+
+  .my-account-page .d-flex.align-items-start > .nav.my-account-page__menu {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 100% !important;
+    padding: 26px !important;
+    box-sizing: border-box !important;
+  }
+
+  .my-account-page .my-account-page__menu {
+    max-width: 100% !important;
+  }
+
+  .tabs-content__single,
+  .tabs-content__single.profile-tab {
+    margin-left: 0 !important;
+  }
+}
+
+.profile-card {
+  background: #fff;
+  border: 1px solid #ececec;
+  padding: 26px 26px 22px;
+  border-radius: 4px;
+}
+
+.profile-card__title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+/* Заголовки внутренних блоков (Смена пароля / Смена электронной почты) */
+.profile-card h5 {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.profile-card__title span {
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.profile-card__subtitle {
+  font-size: 14px;
+  color: #6b6b6b;
+  margin: 0 0 18px;
+  line-height: 1.5;
+}
+
+.profile-card__form {
+  padding-top: 6px;
+}
+
+.profile-empty-note {
+  color: #8a8a8a;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.profile-success-note {
+  color: #0b7a3e;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.user-settings__input__T2Rw {
+  margin: 0;
+}
+
+.user-settings__buttons_container__RRQl {
+  display: block;
+}
+
+/* Smooth underline for active slick dot in banner-slide3 */
+.banner-slide3 {
+  position: relative; /* ensure we can absolutely position dots */
+}
+
+/* Place dots container at the very bottom of the banner */
+.banner-slide3 .slick-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0; /* pinned to banner bottom */
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  z-index: 10;
+}
+
+.banner-slide3 .slick-dots li {
+  margin: 0 6px; /* keep spacing between dots */
+}
+
+.banner-slide3 .slick-dots button {
+  position: relative;
+  padding-bottom: 0; /* no extra bottom gap */
+  border-bottom: 0; /* ensure default border-bottom does not interfere */
+  background: transparent;
+}
+
+/* underline is drawn slightly below the dots and will be pinned to banner bottom
+   because .slick-dots is positioned at bottom:0 */
+.banner-slide3 .slick-dots button::after {
+  content: "";
+  position: absolute;
+  left: 5px; /* inset from left so left side is shorter */
+  right: 0; /* keep right edge flush */
+  bottom: -9px; /* push underline further down (3px more) */
+  width: 0;
+  height: 1px;
+  background: #000;
+  opacity: 0;
+  transition: width 300ms ease, opacity 300ms ease;
+}
+
+.banner-slide3 .slick-dots li.slick-active button::after {
+  width: calc(100% - 2px); /* right edge stays, left is inset by 2px */
+  opacity: 1;
+}
+
+/* Ensure no abrupt border-bottom remains on active button */
+.banner-slide3 .slick-dots li.slick-active button {
+  border-bottom: 0 !important;
+}
+
+.user-settings__include_container__RcrB {
+  display: block;
+}
+
+.base-ui-input-row__1jwn {
+  position: relative;
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+  word-break: break-word;
+}
+
+.base-ui-input-row__label__T7rC {
+  display: block;
+  font-size: 13px;
+  color: #9b9b9b;
+  margin-bottom: 6px;
+}
+
+.base-ui-input-row__input-container__8-6K {
+  display: block;
+}
+
+.base-ui-input-row__input__-AGe {
+  width: 100%;
+  min-height: 48px; /* allow input to grow and avoid clipping descenders */
+  background: #f3f3f3;
+  border-radius: 8px;
+  /* keep layout stable: reserve border space and animate border-color */
+  border: 2px solid transparent;
+  padding: 12px 15px; /* slightly reduced vertical padding to ensure room for text */
+  color: #707070;
+  box-sizing: border-box;
+  line-height: 1.2; /* prevent letters from being cut off */
+  outline: none;
+  transition: border-color 0.22s ease;
+}
+
+.base-ui-input-row__input__-AGe::placeholder {
+  color: #9d9d9d;
+}
+
+.phone-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.phone-row .base-ui-input-row__input__-AGe {
+  flex: 1;
+}
+
+/* Перенесено из resources/js/Pages/Main/Show.vue: обеспечить, что 'Категория' и 'Тег' идут в столбик */
+.shop-details-top-category-tags .show-inline-1,
+.shop-details-top-category-tags .show-inline-2 {
+  display: block !important;
+  width: 100% !important;
+  clear: both !important;
+}
+.shop-details-top-category-tags .show-inline-2 {
+  margin-top: 6px !important;
+}
+
+.base-ui-input-row__input-container__8-6K {
+  position: relative;
+}
+
+/* Переопределение шрифтов для AdminLTE и Bootstrap на Inter */
+body,
+.adminlte-body,
+.main-sidebar,
+.content-wrapper,
+.main-header,
+.main-footer,
+.card,
+.btn,
+.form-control,
+.table,
+.nav-link,
+.dropdown-item,
+.badge,
+.alert,
+.modal-content,
+.popover,
+.tooltip {
+  font-family: 'Inter', sans-serif !important;
+}
+
+
+
+/* Новый стиль: зелёная обводка для валидных input в профиле */
+.base-ui-input-row__input__-valid {
+  border: 2px solid var(--thm-success) !important;
+  /* remove shadows — only visible border */
+  box-shadow: none !important;
+  transition: border-color 0.12s ease;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 0 6px 0 0; /* небольшое пространство слева от иконки */
+  margin: 0;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  color: #6b6b6b;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* прижать содержимое (иконку) к правому краю */
+  width: auto; /* не захватывать лишнее пространство */
+}
+
+.password-toggle:focus {
+  outline: none;
+}
+
+/* Если иконка внутри кнопки центрировалась по ширине, теперь прижата вправо */
+.profile-card .password-toggle .flaticon-eye {
+  margin: 0;
+  display: inline-block;
+}
+
+/* Styled framed message (green) for success messages that reuse the error-message block classes */
+.error-message-block__7-j-.form-entry-or-registry__error__94ie {
+  color: #0b7a3e;
+  background: #eaf7ef;
+  border: 1px solid #cdebd3;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.error-message-block__7-j-.form-entry-or-registry__error__94ie ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.error-message-block__7-j-.form-entry-or-registry__error__94ie li {
+  list-style: disc;
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+@media (max-width: 991px) {
+  .profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .profile-actions__save {
+    width: 100%;
+  }
+
+  .profile-actions__delete {
+    text-align: center;
+  }
+}
+
+.profile-actions__save {
+  flex: 1 1 auto;
+}
+
+.save-btn {
+  width: 100%;
+  padding: 12px 18px;
+}
+
+.profile-actions__delete {
+  flex: 0 0 auto;
+}
+
+.delete-profile {
+  color: #d0021b;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.delete-profile:hover {
+  text-decoration: underline;
+}
+
+.save-btn[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Orders styling */
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.order-item {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  background: #f9f9f9;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.order-number {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  color: #333;
+}
+
+.order-date {
+  font-size: 13px;
+  color: #999;
+}
+
+.order-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.order-item-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.order-item-row.with-line {
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 16px;
+}
+
+/* Highlight expanded order: make header line thicker */
+.order-item.expanded-order {
+  border: 2px solid #000;
+  padding: 19px; /* compensate for thicker border to avoid layout jump */
+  border-radius: 8px;
+}
+
+.order-item.expanded-order .order-header .order-number {
+  font-weight: 700;
+}
+
+.order-item-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.order-item-image-placeholder {
+  width: 80px;
+  height: 80px;
+  background-color: #f0f0f0;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+/* Mobile: убрать верхний margin у .shop-grid-page-top-info .left-box p (страница /products) */
+@media (max-width: 767px) {
+  .shop-grid-page-top-info .left-box p {
+    margin-top: 0 !important;
+  }
+}
+
+/* Mobile: задать padding-top для .pt-60 как 25px */
+@media (max-width: 767px) {
+  .pt-60 {
+    padding-top: 25px !important;
+  }
+}
+
+/* Mobile: задать padding-bottom для .pb-120 как 50px */
+@media (max-width: 767px) {
+  .pb-120 {
+    padding-bottom: 50px !important;
+  }
+}
+.order-item-info {
+  flex: 1;
+}
+
+.order-item-name {
+  font-size: 14px;
+  color: #333;
+  margin: 0;
+  font-weight: 500;
+  word-break: break-word;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.order-item-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ff6b35;
+}
+
+.btn-view {
+  padding: 8px 24px;
+  border: 1px solid #333;
+  background: white;
+  color: #333;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-view:hover {
+  background: #333;
+  color: white;
+}
+
+/* Collapsible details */
+.order-details {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.32s ease, opacity 0.28s ease;
+  opacity: 0;
+  padding-top: 0;
+}
+
+.order-details.expanded {
+  max-height: 2000px; /* large enough to show content */
+  opacity: 1;
+  padding-top: 12px;
+}
+
+.order-products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.order-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 6px;
+}
+
+.order-product-img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.order-product-meta { flex: 1; }
+.order-product-name { font-weight: 600; color: #333; margin-bottom: 6px; }
+.order-product-qty { color: #777; font-size: 13px; }
+.order-product-sum { font-weight: 700; color: #ff6b35; }
+.order-comment { margin-top: 8px; color: #444; }
+.order-comment-text { margin-top: 6px; padding: 10px; background: #fff; border-radius: 6px; border: 1px solid #eee; }
+.order-total { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-weight: 700; }
+
+/* Equalize heights of columns inside .core-features:
+   make the row a flex container and columns stretch to tallest.
+   Each column's immediate hild will expand to fill height. */
+.core-features .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+.core-features .row > [class*="col-"] {
+  display: flex;
+  flex-direction: column;
+}
+.core-features .row > [class*="col-"] > * {
+  flex: 1 1 auto;
+}
+
+/* Keep responsive stacking on small screens: allow columns to be full-width */
+@media (max-width: 767.98px) {
+  .core-features .row {
+    display: block;
+  }
+  .core-features .row > [class*="col-"] {
+    display: block;
+  }
+}
+
+/* Remove bottom margin and set padding-bottom:60 for .core-features with utilities */
+.core-features.pt-120.mb-60.overflow-hidden {
+  margin-bottom: 0 !important;
+  padding-bottom: 60px !important;
+}
+.order-total-sum { color: #ff6b35; }
+
+/* Force stacking for Category / Tag on product page (very high specificity) */
+body.page-product-show ul.shop-details-top-category-tags > li.show-inline-1,
+body.page-product-show ul.shop-details-top-category-tags > li.show-inline-2 {
+  display: block !important;
+  width: 100% !important;
+  clear: both !important;
+}
+body.page-product-show ul.shop-details-top-category-tags > li.show-inline-2 {
+  margin-top: 6px !important;
+}
+
+/* Mobile padding for specific column class */
+@media (max-width: 991px) {
+  .col-xl-8.col-lg-8.col-md-12.col-sm-12 {
+    padding-bottom: 20px !important;
+  }
+}
+
+/* Hide the index overlay specifically (don't use global index-inline-4) */
+#overlay.index-inline-4,
+.loder .index-inline-4 {
+  display: none !important;
+}
+
+/* Styles moved from resources/js/Pages/Main/Faq.vue (scoped) */
+.faq-inline-1{margin-top:6px}
+
+/* Styles moved from resources/js/Pages/Main/Index.vue (scoped) */
+
+.index-inline-3{opacity:1;visibility:visible;}
+.index-inline-4{/* keep default width where used; specific hiding moved below */ width: auto;}
+
+/* Styles moved from resources/js/Pages/Main/Products.vue (scoped) */
+.products-inline-1{margin-left:16px;}
+.products-inline-2{flex:1}
+.products-inline-3{flex:1}
+.products-inline-4{opacity:1;visibility:visible;}
+.products-inline-5{opacity:1;visibility:visible;}
+.products-inline-6{margin-top:6px;}
+.products-inline-7{margin-top:6px;}
+
+@media (max-width: 991px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .order-item-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .order-item-price {
+    align-items: center;
+  }
+}
+
+.wishlist-table-box .wishlist-table-outer {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Изменить фон только для секции с классом "catagory4 pt-60 pb-60" на главной странице */
+.catagory4.pt-60.pb-60 .content-wrapper,
+.catagory4.pt-60.pb-60 .content {
+  background: #00000010 !important;
+}
+
+.wishlist-table-box .wishlist-table {
+  width: 100%;
+  min-width: 991px;
+}
+
+.wishlist-header {
+  border: 1px solid #eee;
+}
+
+.wishlist-table tbody {
+  position: relative;
+  border: 1px solid #eee;
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.wishlist-table tbody tr {
+  border-bottom: 1px solid #eee;
+}
+
+.wishlist-table tbody .wishlist-thumb {
+  max-width: 100px;
+}
+
+.wishlist-table tbody tr .instock {
+  position: relative;
+  display: inline-block;
+  font-size: 12px;
+  background-color: var(--thm-base);
+  color: #fff;
+  text-transform: uppercase;
+  padding: 4px 13px;
+}
+
+.wishlist-table tbody .remove {
+  cursor: pointer;
+}
+
+.wishlist-table tbody tr td {
+  font-size: 16px;
+  font-weight: 500;
+  padding: 30px 5px;
+  color: #555;
+}
+
+.wishlist-header tr th {
+  color: var(--thm-gray);
+  font-size: 15px;
+  font-weight: 400;
+  padding: 17px 5px;
+  vertical-align: middle;
+}
+
+@media (min-width: 1200px) {
+  .wishlist-table tbody tr td {
+    padding: 30px 15px;
+  }
+
+  .wishlist-header tr th {
+    padding: 17px 15px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .wishlist-table tbody tr td {
+    padding: 30px;
+  }
+
+  .wishlist-header tr th {
+    padding: 17px 30px;
+  }
+}
+
+/* Ensure wishlist thumbnail images are uniform */
+.wishlist-table tbody .wishlist-thumb img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  display: block;
+  border-radius: 6px;
+}
+
+/* Truncate long product names to keep table row height stable */
+.product-name {
+  display: inline-block;
+  max-width: 250px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.product-name a {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Thumbnail gallery for product show page */
+.navholder {
+  margin-top: 12px;
+}
+.product-slicknav .slick-slide {
+  padding: 0 5px;
+  box-sizing: border-box;
+}
+.product-slicknav .thumbnail-item {
+  width: 90px;
+  height: 90px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex: 0 0 auto;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  background: #fff;
+}
+.product-slicknav .thumbnail-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Sticky top header for mobile: фиксируем хедер и добавляем отступ для контента.
+   - Правила применяются на экранах <= 992px (мобильные/планшет).
+   - Отступ содержимого задаётся через CSS-переменную `--mobile-header-height`.
+     По умолчанию 64px, можно менять в стилях или с помощью JS (ниже добавлен скрипт).
+*/
+/* Увеличенный запас по умолчанию, чтобы избежать перекрытия до выполнения JS */
+:root { --mobile-header-height: 40px; --header-height: var(--mobile-header-height); }
+
+@media (max-width: 992px) {
+  header,
+  .main-header,
+  .site-header,
+  .top-header,
+  .header,
+  .header-style-3 .mobile-menu {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1050 !important;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    backdrop-filter: blur(4px);
+    background: var(--thm-white) !important;
+    transition: transform 0.28s ease, opacity 0.28s ease, background-color 0.28s ease;
+    will-change: transform, opacity;
+  }
+
+  /* Отступ для контента на мобильных теперь делаем через .main-content (см. шаблон) */
+
+  /* Мелкие улучшения: адаптивная ширина и корректный поток внутри хедера */
+  header .container,
+  .main-header .container,
+  .site-header .container {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .page-body {
+    padding-top: calc(var(--header-height, 40px)) !important;
+  }
+
+  .header-style-3 .mobile-menu.mobile-menu--hidden {
+    transform: translateY(-100%) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
+/* Mobile-only padding for main content wrapper (только <=768px) */
+@media (max-width: 768px) {
+  .main-content,
+  body.header-hidden .main-content,
+  body.sidebar-mini.layout-fixed.header-hidden .main-content {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    transition: padding 0.28s ease;
+  }
+  /* Защищаем баннер: гарантируем, что он начнётся ниже хедера и не окажется под ним */
+  .banner-style-3.overflow-hidden {
+    position: relative !important;
+    z-index: 0 !important; /* header выше (1050) */
+    /* Если внутри баннера есть абсолютные элементы — они остаются внутри контейнера */
+    margin-top: 0 !important;
+  }
+  /* Если баннер идёт сразу после обёртки, добавим дополнительный защитный отступ, равный высоте хедера */
+  /* Применяем к любому баннеру внутри main-content (не только direct child) */
+  /* удалено, чтобы баннер не поднимался под хедер на мобильных */
+}
+
+@media (max-width: 992px) {
+  body.sidebar-mini.layout-fixed.header-hidden {
+    padding-bottom: 0 !important;
+  }
+}
+
+/* Если нужно -- добавить класс .no-sticky-header на body чтобы отключать поведение */
+body.no-sticky-header header,
+body.no-sticky-header .main-header,
+body.no-sticky-header .site-header,
+body.no-sticky-header .top-header,
+body.no-sticky-header .header { position: static !important; box-shadow: none !important; }
+
+/* Mobile-only cart card override for /cart */
+@media (max-width: 991px) {
+  .cart-table-box .table-outer {
+    width: 100% !important;
+    margin: 0 !important;
+    overflow-x: visible !important;
+  }
+
+  .cart-table-box .cart-table {
+    display: block !important;
+    width: 100% !important;
+    min-width: unset !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+
+  .cart-table-box .cart-table thead {
+    display: none !important;
+  }
+
+  .cart-table-box .cart-table tbody {
+    display: block !important;
+    width: 100% !important;
+    border: none !important;
+    box-sizing: border-box !important;
+  }
+
+  .cart-table-box .cart-table tbody tr {
+    display: grid !important;
+    position: relative !important;
+    width: 100% !important;
+    grid-template-columns: 96px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto auto !important;
+    gap: 8px 12px !important;
+    align-items: start !important;
+    background: #ffffff !important;
+    border: 1px solid #e5e5e5 !important;
+    margin: 0 0 16px !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+    border-radius: 0 !important;
+  }
+
+  .cart-table-box .cart-table tbody tr:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td:first-child {
+    grid-column: 1 !important;
+    grid-row: 1 / span 4 !important;
+    width: 96px !important;
+    min-width: 96px !important;
+    max-width: 96px !important;
+    align-self: start !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td:nth-of-type(2) {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td:nth-of-type(3) {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td:nth-of-type(4) {
+    grid-column: 2 !important;
+    grid-row: 3 !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td:nth-of-type(5) {
+    grid-column: 2 !important;
+    grid-row: 4 !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td:last-child {
+    position: absolute !important;
+    top: 16px !important;
+    right: 16px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td .thumb {
+    width: 96px !important;
+    height: 96px !important;
+    max-width: 96px !important;
+    min-width: 96px !important;
+    overflow: hidden !important;
+    background: #f9f9f9 !important;
+    display: block !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td .thumb img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td .title {
+    padding: 0 42px 0 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    text-align: left !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td .title h5 {
+    margin: 0 !important;
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+    font-weight: 600 !important;
+    color: #111 !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td .price,
+  .cart-table-box .cart-table tbody tr td .qty,
+  .cart-table-box .cart-table tbody tr td .sub-total {
+    margin: 0 !important;
+    width: 100% !important;
+    color: #555 !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td:nth-of-type(3) {
+    padding-top: 2px !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td:nth-of-type(3) {
+    padding-top: 2px !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    color: #111 !important;
+    position: relative !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td:nth-of-type(3)::before {
+    content: "Цена: ";
+    font-weight: 700 !important;
+    color: #111 !important;
+    display: inline-block !important;
+    margin-right: 4px !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td .qty {
+    padding-top: 8px !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td.sub-total {
+    padding-top: 8px !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    color: #111 !important;
+    position: relative !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td.sub-total::before {
+    content: "Итоговая цена: ";
+    font-weight: 700 !important;
+    color: #111 !important;
+    display: inline-block !important;
+    margin-right: 4px !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td .remove {
+    position: absolute !important;
+    top: 16px !important;
+    right: 16px !important;
+    margin: 0 !important;
+    font-size: 18px !important;
+    color: #777 !important;
+    line-height: 1 !important;
+    z-index: 2 !important;
+  }
+
+  .cart-table-box .cart-table tbody tr td .remove:hover {
+    color: #333 !important;
+  }
+
+}
+
+
+/* Hidden state: when scrolling вниз — скрываем фиксированный хедер */
+body.header-hidden header,
+body.header-hidden .main-header,
+body.header-hidden .site-header,
+body.header-hidden .top-header,
+body.header-hidden .header,
+body.header-hidden .header-style-3 .mobile-menu {
+  transform: translateY(-100%) translateZ(0) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* При скрытом хедере убираем отступ сверху, чтобы контент поднялся вверх */
+/* При скрытом хедере padding у обёртки оставляем, чтобы не было дергания контента. */
+
+.product-slicknav .thumbnail-item:hover {
+  transform: scale(1.05);
+  opacity: 0.95;
+}
+.product-slicknav .slick-current .thumbnail-item,
+.product-slicknav .thumbnail-item.active {
+  border: 2px solid var(--thm-base, #000);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  transform: scale(1.03);
+}
+
+/* Mobile: allow horizontal scroll if Slick is not handling slides nicely */
+@media (max-width: 576px) {
+  .product-slicknav {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .product-slicknav::-webkit-scrollbar {
+    height: 0;
+    display: none;
+  }
+  .product-slicknav .slick-list {
+    overflow: hidden !important;
+  }
+}
+
+/* Adjust thumbnail size for tablets / mobile */
+@media (max-width: 768px) {
+  .product-slicknav .thumbnail-item {
+    width: 65px;
+    height: 65px;
+  }
+  .product-slicknav .slick-slide { padding: 0 6px; }
+}
+
+/* Fix overlapping: prevent slick from forcing small widths and use flex layout */
+.product-slicknav .slick-slide {
+  width: auto !important; /* override inline width from slick */
+  box-sizing: border-box;
+}
+.product-slicknav .slick-track {
+  display: flex !important;
+  gap: 10px;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  /* Убрано: padding-top на .slick-track сломал мобильную верстку */
+}
+
+/* Ensure navholder fallback supports horizontal scrolling if Slick is not active */
+.navholder {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 6px; /* reduced horizontal padding so slick-track fits */
+  margin-left: 0;
+  margin-right: 0;
+}
+.navholder .slick-slide {
+  width: auto !important;
+}
+
+/* Keep slides from shrinking inside flex container */
+.product-slicknav .slick-slide > div {
+  flex: 0 0 auto;
+}
+
+/* Ensure slick list doesn't clip last thumbnails */
+.navholder .slick-list {
+  overflow: hidden !important;
+}
+
+/* Remove any margin on thumbnail items (use gap on track instead) */
+.product-slicknav .thumbnail-item {
+  margin: 0 !important;
+  flex: 0 0 auto;
+}
+
+/* Give the track natural width so last items are visible and scrollable */
+.navholder .slick-track {
+  display: flex !important;
+  gap: 10px;
+  align-items: center;
+  width: -moz-max-content !important;
+  width: max-content !important;
+}
+
+/* Disable specific inline transforms applied by Slick in mobile and desktop views */
+.slick-track[style*="translate3d(-98px, 0px, 0px)"] {
+  transform: none !important;
+}
+.slick-track[style*="translate3d(-468px, 0px, 0px)"] {
+  transform: none !important;
+}
+
+/* Override theme rule that limits .navholder width inside .single-product-box.one */
+.single-product-box.one .navholder {
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding-left: 6px !important;
+  padding-right: 6px !important;
+}
+
+/* Mobile-first wishlist layout: replace desktop wrappers with direct card flow */
+@media (max-width: 768px) {
+  /* Completely hide the desktop table/wrappers on mobile */
+  .wishlist .container,
+  .wishlist .row,
+  .wishlist .col-xs-12,
+  .wishlist .col-sm-12,
+  .wishlist .col-md-12,
+  .wishlist .col-lg-12,
+  .wishlist .col-xl-12,
+  .wishlist .wow,
+  .wishlist .fadeInUp,
+  .wishlist .animated,
+  .wishlist-table-box,
+  .wishlist-table-outer,
+  .wishlist-table {
+    display: none !important;
+  }
+
+  /* Mobile wrapper that directly contains cards */
+  .wishlist-mobile {
+    box-sizing: border-box;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    overflow-x: hidden;
+  }
+
+  .wishlist-card {
+    background: var(--thm-white, #ffffff);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    overflow: hidden;
+    width: 100%;
+    display: block;
+  }
+
+  .wishlist-card .card-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .wishlist-card .thumb {
+    flex: 0 0 168px;
+    width: 168px;
+    height: 168px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05) inset;
+  }
+
+  .wishlist-card .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .wishlist-card .card-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0; /* allow text truncation */
+  }
+
+  /* New container for add-to-cart + remove controls next to thumb/card-body */
+  .wishlist-card .card-add-to-cart {
+    flex: 0 0 auto;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+    justify-content: flex-start;
+    width: 84px;
+  }
+
+  .wishlist-card .card-add-to-cart .mobile-add {
+    width: 100%;
+    padding: 8px 6px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+
+  .wishlist-card .card-add-to-cart .mobile-remove {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    background: var(--thm-white, #fff);
+    color: #333;
+  }
+
+  .wishlist-card .card-title {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--thm-dark, #222);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .wishlist-card .price {
+    margin: 0;
+    color: var(--thm-base, #f39c66);
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  .wishlist-card .instock,
+  .wishlist-card .outstock {
+    font-size: 12px;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: inline-block;
+    text-align: center;
+  }
+
+  .wishlist-card .instock { background: var(--thm-base, #f39c66); color: #fff; }
+  .wishlist-card .outstock { background: #f3f3f3; color: #666; }
+
+  .wishlist-card .card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    align-items: center;
+  }
+
+  .btn--primary.mobile-add {
+    flex: 1 1 auto;
+    padding: 10px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+  }
+
+  .mobile-remove {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    background: var(--thm-white, #fff);
+    color: #333;
+  }
+
+  .wishlist-mobile .empty {
+    padding: 18px 12px;
+    color: #666;
+    text-align: center;
+    background: transparent;
+  }
+
+  @media (max-width: 991px) {
+    .wishlist-card .card-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      grid-template-rows: auto auto;
+      gap: 12px;
+      padding: 12px;
+    }
+
+    .wishlist-card .thumb {
+      grid-row: 1;
+      grid-column: 1;
+    }
+
+    .wishlist-card .card-body {
+      grid-row: 1;
+      grid-column: 2;
+    }
+
+    .wishlist-card .card-add-to-cart {
+      display: flex;
+      grid-row: 2;
+      grid-column: 1 / -1;
+      width: 100%;
+      align-items: stretch;
+      justify-content: flex-start;
+      flex-direction: row;
+    }
+
+    .wishlist-card .card-add-to-cart .mobile-add {
+      flex: 1;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .wishlist-card .card-add-to-cart .mobile-add {
+      border-radius: 0;
+    }
+
+    .wishlist-card .card-add-to-cart .mobile-remove {
+      width: 58px;
+      height: 58px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0px;
+      border: 1px solid #000000;
+      background: var(--thm-white, #fff);
+      color: #333;
+    }
+
+    .wishlist-card .card-add-to-cart .mobile-remove svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .wishlist-card .instock,
+    .wishlist-card .outstock {
+      border-radius: 0px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .wishlist-card .card-title a {
+      color: #000000;
+    }
+
+    .wishlist-card .price {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .wishlist-info-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px;
+    margin: 0;
+    background: #fff8f0;
+    border-radius: 12px;
+    border: 1px solid #ffe4c4;
+  }
+
+  .wishlist-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f39c66;
+    flex-shrink: 0;
+  }
+
+  .wishlist-info-icon svg {
+    width: 20px;
+    height: 20px;
+    color: #fff;
+  }
+
+  .wishlist-info-content {
+    flex: 1;
+  }
+
+  .wishlist-info-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #222;
+  }
+
+  .wishlist-info-subtitle {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: #666;
+  }
+
+  /* Ensure no horizontal scroll caused by images/text */
+  .wishlist-mobile, .wishlist-card, .wishlist-card * { max-width: 100%; box-sizing: border-box; }
+}
+
+/* ===== FIX: header без правой мёртвой зоны ===== */
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Убираем лишние ограничения контейнеров внутри header */
+.card-header > .container,
+.card-header > .container-fluid {
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Левый блок занимает всё доступное место */
+.card-header .section-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Правый блок прижимается к краю */
+.card-header .section-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Кнопка всегда компактная и не растягивается */
+.btn--add {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  margin-left: 0 !important;
+}
+
+/* Убираем паддинги у строки меню с логотипом/поиском */
+.menu-info.d-flex.justify-content-start.align-items-center {
+  padding: 0 !important;
+}
+
+/* Mobile product slider tweaks */
+@media (max-width: 768px) {
+  .products-three__inner { overflow: visible; }
+  .products-three__inner .products-three-single { width: 90% !important; display: block; margin-right: 12px; transition: transform .28s ease; }
+  .products-three__inner .slick-list { padding-left: 12px; }
+  .products-three__inner .slick-slide { display: block; }
+}
+
+@media (max-width: 768px) {
+  /* Сдвинуть карточки товаров вправо на 200px — применяем к обёрткам slick-list для продуктовых слайдеров (только мобильные) */
+  .products-three__inner .slick-list,
+  .product-slider-main .slick-list,
+  .catagory-slider .slick-list {
+    padding-left: 50px !important;
+  }
+
+  /* Центрируем стрелки ровно по середине внутри .categories-tab (сохраняем их текущую высоту/bottom) */
+  .categories-tab {
+    position: relative !important;
+  }
+
+  .categories-tab .slick-prev.slick-arrow,
+  .categories-tab .arrow-back.slick-arrow,
+  .categories-tab .owl-prev {
+    left: calc(50% - 55px) !important;
+    right: auto !important;
+    transform: none !important; /* отменяем глобальный translateX, чтобы позиция была точной */
+  }
+
+  .categories-tab .slick-next.slick-arrow,
+  .categories-tab .arrow-next.slick-arrow,
+  .categories-tab .owl-next {
+    left: calc(50% + 15px) !important;
+    right: auto !important;
+    transform: none !important;
+  }
+
+  @media (max-width: 768px) {
+    /* Убираем нижний паддинг у баннера на мобильных, чтобы не было лишнего отступа */
+    .banner-slide3.slick.slick-initialized.slick-slider.slick-dotted {
+      padding-bottom: 0 !important;
+    }
+  }
+}
+
+/* Hide footer bottom menu on small screens */
+@media (max-width: 767.98px) {
+  .footer-bottom-menu {
+    display: none !important;
+  }
+}
+
+/* Mobile positioning for global arrow buttons (match categories-tab rules) */
+@media (max-width: 768px) {
+  .arrow-back.slick-arrow,
+  .slick-prev,
+  .owl-prev {
+    left: calc(50% - 55px) !important;
+    right: auto !important;
+    transform: none !important;
+  }
+
+  .arrow-next.slick-arrow,
+  .slick-next,
+  .owl-next {
+    left: calc(50% + 15px) !important;
+    right: auto !important;
+    transform: none !important;
+  }
+}
+
+/* Override: disable translateX(-50%) on slick-slider arrows specifically (mobile) */
+@media (max-width: 768px) {
+  .slick-slider .arrow-back.slick-arrow,
+  .slick-slider .arrow-next.slick-arrow {
+    transform: none !important;
+  }
+}
+
+/* Stretch email input and submit/button to the edges inside subscribe box */
+.newsLetter-one__subscribe-box {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+.newsLetter-one__subscribe-box input[type="email"] {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.newsLetter-one__subscribe-box .subscrib-btn,
+.newsLetter-one__subscribe-box input[type="submit"] {
+  flex: 0 0 auto !important;
+  margin-left: 8px !important;
+}
+
+@media (max-width: 575px) {
+  .newsLetter-one__subscribe-box {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .newsLetter-one__subscribe-box .subscrib-btn,
+  .newsLetter-one__subscribe-box input[type="submit"] {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+}
+
+@media (max-width: 1199px) {
+.footer-brand.d-block.d-lg-none {
+    display: inline-flex !important;
+    gap: 10px !important;
+    align-items: center !important;
+  }
+.footer-brand.d-block.d-lg-none {
+    margin-top: 30px !important;
+  }
+.footer-default__main-footer.position-relative {
+    padding-bottom: 30px !important;
+  }
+.footer-default__main-footer .col-xl-2.col-lg-6.col-md-6.col-sm-12.mt-30.wow.fadeInUp.animated {
+    margin-top: 0 !important;
+  }
+.sidebar-holder {
+    padding-bottom: 50px !important;
+  }
+  .section-icon { width: 36px; height: 36px; border-radius: 8px; }
+  .card-header .section-title { font-size: 16px; }
+  .content .container { padding-left: 14px; padding-right: 14px; }
+  body.sidebar-open .main-sidebar { transform: translateX(0); }
+  /* ensure collapsed class doesn't keep sidebar visible on mobile */
+  body.sidebar-collapse .main-sidebar { transform: translateX(-100%); margin-left: 0 !important; }
+.banner-style-3 .contant-box,
+  .banner-style-3 .absolute-content,
+  .banner-style-3 .bg-img {
+    height: 360px !important;
+    min-height: 360px !important;
+    max-height: 360px !important;
+  }
+.catagory4 .catagory-single::before { background: rgb(0 0 0 / 55%); }
+.catagory4.pt-60.pb-60 .catagory-single {
+    overflow: hidden; /* ensure zoom doesn't show outside */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .catagory4.pt-60.pb-60 .catagory-single .first-img,
+  .catagory4.pt-60.pb-60 .catagory-single .bg-img {
+    transition: transform 0.35s ease, filter 0.35s ease;
+    transform-origin: center center;
+    will-change: transform;
+  }
+
+  .catagory4.pt-60.pb-60 .catagory-single:hover .first-img,
+  .catagory4.pt-60.pb-60 .catagory-single:active .first-img,
+  .catagory4.pt-60.pb-60 .catagory-single.touch-active .first-img {
+    transform: scale(1.06);
+  }
+
+  .catagory4.pt-60.pb-60 .catagory-single .content .link {
+    position: relative;
+    display: inline-block;
+    color: #fff !important;
+  }
+
+  .catagory4.pt-60.pb-60 .catagory-single .content .link::before {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    content: "";
+    background: #fa323c;
+    z-index: 2;
+    transition: width 0.3s linear;
+  }
+
+  .catagory4.pt-60.pb-60 .catagory-single:hover .content .link::before,
+  .catagory4.pt-60.pb-60 .catagory-single:active .content .link::before,
+  .catagory4.pt-60.pb-60 .catagory-single.touch-active .content .link::before,
+  .catagory4.pt-60.pb-60 .catagory-single .content .link:focus::before {
+    width: 100%;
+  }
+
+  /* keep headings and link text visible on mobile */
+  .catagory4.pt-60.pb-60 .catagory-single .content h5,
+  .catagory4.pt-60.pb-60 .catagory-single .content h3,
+  .catagory4.pt-60.pb-60 .catagory-single .content .link {
+    color: #fff !important;
+  }
+.footer-brand.d-block.d-lg-none {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    justify-content: flex-start; /* при необходимости поставить в центр: center */
+  }
+.form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .order-item-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .order-item-price {
+    align-items: center;
+  }
+}
+body.page-product-show .page-product-show-gallery {
+    margin-bottom: 18px;
+    position: relative;
+  }
+
+  body.page-product-show .mobile-gallery-viewport {
+    overflow: hidden;
+    border-radius: 0 !important;
+    background: #fafafa;
+    position: relative;
+    touch-action: pan-y;
+  }
+
+  body.page-product-show .mobile-gallery-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.35s ease;
+    will-change: transform;
+  }
+
+  body.page-product-show .mobile-gallery-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    padding: 0 !important;
+    box-sizing: border-box;
+    margin: 0 !important;
+  }
+
+  body.page-product-show .mobile-gallery-slide .single-item {
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 !important;
+    background: #fff;
+  }
+
+  body.page-product-show .mobile-gallery-slide .single-item .ptag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  body.page-product-show .mobile-gallery-slide .single-item .ptag span {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.62);
+    color: #fff;
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  body.page-product-show .mobile-gallery-slide .single-item .love {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.92);
+    color: #333;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  body.page-product-show .mobile-gallery-slide .single-item .love:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 1);
+  }
+
+  body.page-product-show .mobile-gallery-slide .single-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  body.page-product-show .mobile-gallery-controls {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  body.page-product-show .shop-details-breadcrumb {
+    margin-top: 0;
+  }
+
+  body.page-product-show .mobile-slider-arrow {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(34, 34, 34, 0.16);
+    background: #ffffff;
+    color: #2c2c2c;
+    display: grid;
+    place-items: center;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+
+  body.page-product-show .mobile-slider-arrow:hover:not(:disabled) {
+    transform: scale(1.03);
+    border-color: #00000040;
+    background: #0000000a;
+  }
+
+  body.page-product-show .mobile-slider-arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  body.page-product-show .mobile-gallery-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  body.page-product-show .mobile-gallery-pagination button {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(34, 34, 34, 0.18);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  body.page-product-show .mobile-gallery-pagination button.active {
+    background: #fa323c;
+    width: 12px;
+    height: 12px;
+  }
+
+  body.page-product-show .mobile-gallery-thumbs {
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 0 16px 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body.page-product-show .mobile-gallery-thumbs::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  body.page-product-show .mobile-gallery-thumbs::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  body.page-product-show .mobile-gallery-thumbs::-webkit-scrollbar-thumb {
+    background: rgba(34, 34, 34, 0.22);
+    border-radius: 3px;
+  }
+
+  body.page-product-show .thumbnail-button {
+    flex: 0 0 auto;
+    width: 72px;
+    height: 72px;
+    border: 1px solid transparent;
+    margin-top: 5px;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  body.page-product-show .thumbnail-button.active {
+    border-color: var(--thm-base);
+    transform: translateY(-1px);
+  }
+
+  body.page-product-show .thumbnail-button img {
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  body.page-product-show .thumbnail-button.active img,
+  body.page-product-show .thumbnail-button:hover img {
+    transform: scale(1.08);
+  }
+
+  body.page-product-show .page-product-show-category-slider {
+    margin-top: 20px;
+    padding-bottom: 14px;
+  }
+
+  body.page-product-show .category-slider-viewport {
+    overflow: hidden;
+    width: 100%;
+    border-radius: 22px;
+    background: #fff;
+  }
+
+  body.page-product-show .category-slider-track {
+    display: flex;
+    gap: 12px;
+    transition: transform 0.35s ease;
+    transform: translateX(calc(-1 * var(--category-index) * (100% + 12px)));
+    will-change: transform;
+    width: 100%;
+  }
+
+  body.page-product-show .category-slide-item {
+    flex: 0 0 100%;
+    max-width: 100%;
+    min-width: 100%;
+    box-sizing: border-box;
+  }
+
+  body.page-product-show .products-three-single.no-hover-swap {
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  body.page-product-show .products-three-single-img {
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+    padding-top: 0 !important;
+  }
+
+  body.page-product-show .products-three-single-img .first-img {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.35s ease;
+    background: #f7f7f7;
+  }
+
+  body.page-product-show .products-three-single-content {
+    padding: 16px 0 0;
+  }
+
+  body.page-product-show .category-slider-controls {
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  body.page-product-show .category-slider-arrow {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(34, 34, 34, 0.16);
+    background: #fff;
+    display: grid;
+    place-items: center;
+    color: #2c2c2c;
+  }
+
+  body.page-product-show .category-slider-arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  body.page-product-show .category-slider-dots {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  body.page-product-show .category-slider-dots button {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(34, 34, 34, 0.18);
+    border: none;
+  }
+
+  body.page-product-show .category-slider-dots button.active {
+    background: #fa323c;
+  }
+
+.related-products-slider {
+    position: relative !important;
+    width: 100% !important;
+    overflow: hidden !important;
+}
+.related-products-viewport {
+    width: 100% !important;
+    overflow: hidden !important;
+    position: relative !important;
+    touch-action: pan-y !important;
+}
+.related-products-track {
+    display: flex !important;
+    align-items: stretch !important;
+    gap: 20px !important;
+    will-change: transform !important;
+    transform: translate3d(0,0,0);
+    transition: transform .45s ease !important;
+    backface-visibility: hidden !important;
+    width: max-content !important;
+}
+.related-product-card {
+    flex: 0 0 var(--related-card-width, calc((100% - 100px) / 5)) !important;
+    min-width: var(--related-card-width, calc((100% - 100px) / 5)) !important;
+    max-width: var(--related-card-width, calc((100% - 100px) / 5)) !important;
+    flex-shrink: 0 !important;
+}
+.related-products-controls {
+    position: absolute !important;
+    top: 50% !important;
+    left: 0 !important;
+    right: 0 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    transform: translateY(-50%) !important;
+    pointer-events: none !important;
+    z-index: 2 !important;
+}
+.related-products-controls button {
+    pointer-events: auto !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(0, 0, 0, 0.719) !important;
+    background: #ffffff !important;
+    color: #2c2c2c !important;
+    width: 44px !important;
+    height: 44px !important;
+    display: grid !important;
+    place-items: center !important;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease !important;
+}
+.related-products-controls button:hover {
+    transform: scale(1.02) !important;
+}
+.related-products-viewport:focus {
+    outline: none !important;
+}
+@media (max-width: 1199px) {
+    .related-product-card {
+        flex: 0 0 var(--related-card-width, calc((100% - 40px) / 3)) !important;
+        min-width: var(--related-card-width, calc((100% - 40px) / 3)) !important;
+        max-width: var(--related-card-width, calc((100% - 40px) / 3)) !important;
+    }
+}
+@media (max-width: 767px) {
+    .related-product-card {
+        flex: 0 0 var(--related-card-width, calc((100% - 20px) / 2)) !important;
+        min-width: var(--related-card-width, calc((100% - 20px) / 2)) !important;
+        max-width: var(--related-card-width, calc((100% - 20px) / 2)) !important;
+    }
+}
+  
